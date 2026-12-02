@@ -17,8 +17,8 @@
     "status": "building",
     "year": null,
     "description": "Your monthly budget measured against inflation statistics, using scraped data.",
-    "next": "Find one official inflation source and read its terms of use.",
-    "updated": "2026-11-22",
+    "next": "Working with the api.",
+    "updated": "2026-12-02",
     "nextBy": null
   },
   {
