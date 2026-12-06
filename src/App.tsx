@@ -93,7 +93,7 @@ function ProjectCard({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {ui.repo}
+                {ui.link}
               </a>
             </>
           ) : null}

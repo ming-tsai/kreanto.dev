@@ -3,9 +3,9 @@
     "description": "Un test de psicología que termina en una sugerencia de carrera.",
     "next": "Escribir las primeras 10 preguntas del test."
   },
-  "project-002": {
-    "description": "Tu presupuesto mensual medido contra estadísticas de inflación, con datos obtenidos por scraping.",
-    "next": "Encontrar una fuente oficial de inflación y leer sus términos de uso."
+  "me-alcanza": {
+    "description": "Una app gratuita que estima la inflación de República Dominicana a partir de tu propio gasto y la compara con el índice del Banco Central.",
+    "next": "Agregar el índice de diciembre de 2026 y revisar el nuevo régimen tarifario."
   },
   "cron-dynamically": { "description": "Un laboratorio para gestionar tareas cron desde un archivo YAML, con node-cron." },
   "public-apis-api": { "description": "Un scraper y una API hechos con TypeScript y Express para la lista public-apis." },
