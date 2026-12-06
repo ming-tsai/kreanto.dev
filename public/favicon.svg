@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>Kreanto</title>
-  <rect width="64" height="64" rx="14" fill="#0b0d10"/>
+  <rect width="64" height="64" rx="14" fill="#12151a"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="#2a2f38" stroke-width="1"/>
   <path d="M19 20 L32 32 L19 44" fill="none" stroke="#f5a524" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M43 18 V46" fill="none" stroke="#f5a524" stroke-width="6" stroke-linecap="round"/>
 </svg>

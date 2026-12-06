@@ -146,3 +146,14 @@
   --ring: #f5a524;
   --border: oklch(1 0 0 / 10%);
 }
+
+/* Links default to amber, with an underline on hover, as in the design. */
+@layer base {
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  a {
+    transition: color 0.15s;
+  }
+}

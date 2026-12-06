@@ -3,11 +3,16 @@ import type { Status } from '@/types'
 export const en = {
   hi: (name: string) => `Hi, I'm ${name}.`,
   projects: 'Projects',
-  projectsIntro: (statuses: string) =>
-    `Names stay hidden until a project ships. Statuses: ${statuses}.`,
-  empty: 'error: nothing shipped yet. something is compiling',
-  archive: (n: number) => `Archive (${n} projects)`,
-  archiveIntro: "Old labs and experiments I'm not continuing.",
+  projectsIntro:
+    'Names stay hidden until a project ships. Pick a status to filter the list.',
+  filter: 'Filter by status',
+  all: 'all',
+  whoami: '# kreanto.dev / whoami',
+  explorer: 'EXPLORER',
+  linksHeading: 'LINKS',
+  archivedCount: (n: number) => `${n} archived`,
+  liveCount: (n: number) => `${n} live`,
+  buildingCount: (n: number) => `${n} building`,
   hiddenName: 'Name hidden until the project is finished',
   why: 'why',
   next: 'next',
@@ -15,7 +20,6 @@ export const en = {
   updated: 'updated',
   link: 'link',
   lastTouched: 'last touched',
-  stack: 'Stack',
   overdue: 'overdue',
   status: {
     building: 'building',
