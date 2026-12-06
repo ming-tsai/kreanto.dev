@@ -13,7 +13,7 @@ export const es: Strings = {
   next: 'siguiente',
   by: (date) => `para el ${date}`,
   updated: 'actualizado',
-  repo: 'repo',
+  link: 'enlace',
   lastTouched: 'último cambio',
   stack: 'Tecnologías',
   overdue: 'atrasado',

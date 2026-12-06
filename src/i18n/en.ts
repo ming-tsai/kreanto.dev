@@ -13,7 +13,7 @@ export const en = {
   next: 'next',
   by: (date: string) => `by ${date}`,
   updated: 'updated',
-  repo: 'repo',
+  link: 'link',
   lastTouched: 'last touched',
   stack: 'Stack',
   overdue: 'overdue',
