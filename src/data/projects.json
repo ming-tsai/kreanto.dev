@@ -11,15 +11,21 @@
     "nextBy": null
   },
   {
-    "id": "project-002",
-    "name": "Project 002",
-    "revealName": false,
-    "status": "building",
-    "year": null,
-    "description": "Your monthly budget measured against inflation statistics, using scraped data.",
-    "next": "Working with the api.",
-    "updated": "2026-12-02",
-    "nextBy": null
+    "id": "me-alcanza",
+    "name": "Me Alcanza",
+    "revealName": true,
+    "status": "live",
+    "year": 2026,
+    "description": "A free app that estimates Dominican Republic inflation from your own spending and compares it with the Central Bank index.",
+    "next": "Add the December 2026 index and review the new tariff regime.",
+    "updated": "2026-12-05",
+    "nextBy": null,
+    "stack": [
+      "Expo",
+      "TypeScript",
+      "Cloudflare"
+    ],
+    "url": "https://mealcanza.kreanto.dev"
   },
   {
     "id": "cron-dynamically",
