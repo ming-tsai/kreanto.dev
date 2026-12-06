@@ -3,11 +3,16 @@ import type { Strings } from './en'
 export const es: Strings = {
   hi: (name) => `Hola, soy ${name}.`,
   projects: 'Proyectos',
-  projectsIntro: (statuses) =>
-    `Los nombres siguen ocultos hasta que un proyecto se publica. Estados: ${statuses}.`,
-  empty: 'error: aún no se ha publicado nada. algo se está compilando',
-  archive: (n) => `Archivo (${n} proyectos)`,
-  archiveIntro: 'Laboratorios y experimentos antiguos que no voy a continuar.',
+  projectsIntro:
+    'Los nombres siguen ocultos hasta que un proyecto se publica. Elige un estado para filtrar la lista.',
+  filter: 'Filtrar por estado',
+  all: 'todos',
+  whoami: '# kreanto.dev / quién soy',
+  explorer: 'EXPLORADOR',
+  linksHeading: 'ENLACES',
+  archivedCount: (n) => `${n} archivados`,
+  liveCount: (n) => `${n} en vivo`,
+  buildingCount: (n) => `${n} en desarrollo`,
   hiddenName: 'Nombre oculto hasta que el proyecto esté terminado',
   why: 'por qué',
   next: 'siguiente',
@@ -15,7 +20,6 @@ export const es: Strings = {
   updated: 'actualizado',
   link: 'enlace',
   lastTouched: 'último cambio',
-  stack: 'Tecnologías',
   overdue: 'atrasado',
   status: {
     building: 'en desarrollo',
