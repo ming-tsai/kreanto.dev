@@ -11,6 +11,8 @@ export const es: Strings = {
   explorer: 'EXPLORADOR',
   linksHeading: 'ENLACES',
   archivedCount: (n) => `${n} archivados`,
+  privacy: 'Privacidad',
+  terms: 'Términos',
   liveCount: (n) => `${n} en vivo`,
   buildingCount: (n) => `${n} en desarrollo`,
   hiddenName: 'Nombre oculto hasta que el proyecto esté terminado',
