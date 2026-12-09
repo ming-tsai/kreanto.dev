@@ -413,7 +413,19 @@ export default function App() {
             {counts.archived ? (
               <span>{ui.archivedCount(counts.archived)}</span>
             ) : null}
-            <span className="hidden sm:ml-auto sm:inline">
+            <a
+              href="https://mealcanza.kreanto.dev/privacidad"
+              className="underline-offset-2 hover:underline sm:ml-auto"
+            >
+              {ui.privacy}
+            </a>
+            <a
+              href="https://mealcanza.kreanto.dev/terminos"
+              className="underline-offset-2 hover:underline"
+            >
+              {ui.terms}
+            </a>
+            <span className="hidden sm:inline">
               © {new Date().getFullYear()} Kreanto
             </span>
           </footer>

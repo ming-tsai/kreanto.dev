@@ -11,6 +11,8 @@ export const en = {
   explorer: 'EXPLORER',
   linksHeading: 'LINKS',
   archivedCount: (n: number) => `${n} archived`,
+  privacy: 'Privacy',
+  terms: 'Terms',
   liveCount: (n: number) => `${n} live`,
   buildingCount: (n: number) => `${n} building`,
   hiddenName: 'Name hidden until the project is finished',
