@@ -1,0 +1,2 @@
+google.com, pub-9582219220332203, DIRECT, f08c47fec0942fa0
+subdomain=mealcanza.kreanto.dev
