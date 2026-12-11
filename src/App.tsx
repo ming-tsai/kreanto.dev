@@ -414,13 +414,13 @@ export default function App() {
               <span>{ui.archivedCount(counts.archived)}</span>
             ) : null}
             <a
-              href="https://mealcanza.kreanto.dev/privacidad"
+              href="https://mealcanza.do/privacidad"
               className="underline-offset-2 hover:underline sm:ml-auto"
             >
               {ui.privacy}
             </a>
             <a
-              href="https://mealcanza.kreanto.dev/terminos"
+              href="https://mealcanza.do/terminos"
               className="underline-offset-2 hover:underline"
             >
               {ui.terms}
