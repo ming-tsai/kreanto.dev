@@ -50,11 +50,13 @@ function inlineCssPreloadFonts(): Plugin {
 export default defineConfig({
   plugins: [react(), tailwindcss(), inlineCssPreloadFonts()],
   build: {
-    // One HTML page per language; both load the same bundle.
+    // One HTML page per language and page; all load the same bundle.
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, 'index.html'),
         es: path.resolve(import.meta.dirname, 'es/index.html'),
+        support: path.resolve(import.meta.dirname, 'support/index.html'),
+        esSupport: path.resolve(import.meta.dirname, 'es/support/index.html'),
       },
     },
   },

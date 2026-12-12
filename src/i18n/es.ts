@@ -36,4 +36,37 @@ export const es: Strings = {
       'Ming Tsai, desarrollador full-stack y líder de equipo que usa IA para mejorar la calidad del código. Kreanto: ideas de software, lo que se está construyendo, lo que funciona y lo que se archivó.',
   },
   language: 'Idioma',
+  supportNav: 'apoyo',
+  supportTab: 'supports/',
+  supportLink: 'ko-fi.link',
+  support: {
+    meta: {
+      title: 'Apoya Kreanto | Kreanto',
+      description:
+        'Todo en Kreanto es gratis. Si un proyecto te ahorró una tarde, puedes dejar una propina en Ko-fi.',
+    },
+    comment: '# supports/',
+    title: 'Alimenta el estudio.',
+    subtitle: 'Sin muros de pago ni pop-ups. Solo un frasco de propinas.',
+    intro:
+      'Todo aquí es gratis y seguirá siéndolo. Pero si un proyecto te ahorró una tarde, el frasco de propinas está abajo. Sin presión, sin cuenta regresiva.',
+    waysCommand: '$ ls supports/',
+    ways: 'Formas de donar',
+    kofiTag: 'una vez o mensual',
+    kofiText:
+      'Ko-fi, pero ya sin café. Prefiero el té. Una vez o cada mes, tú decides.',
+    kofiCommand: '$ open ko-fi',
+    kofiButton: 'Abrir Ko-fi',
+    goesCommand: '$ cat where-it-goes.txt',
+    goes: 'A dónde va',
+    goesHosting: 'El dominio kreanto.dev y el hosting (los servidores no funcionan con buenas vibras)',
+    goesFreeBefore: 'Mantener ',
+    goesFreeAfter: ' gratis',
+    goesBuilds: 'Desarrollos de madrugada, con mucho café',
+    otherCommand: '$ git star --free',
+    other: 'Otras formas de ayudar',
+    otherBefore: '¿No eres de dar propinas? Sin problema. Una estrella en ',
+    otherMiddle: ' o compartir ',
+    otherAfter: ' ayuda igual.',
+  },
 }

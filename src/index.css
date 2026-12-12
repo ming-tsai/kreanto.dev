@@ -154,6 +154,7 @@
     text-underline-offset: 4px;
   }
   a {
+    color: var(--primary);
     transition: color 0.15s;
   }
 }
