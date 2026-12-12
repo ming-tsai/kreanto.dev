@@ -10,4 +10,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/" />
   </url>
+  <url>
+    <loc>https://kreanto.dev/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/support/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/support/" />
+  </url>
+  <url>
+    <loc>https://kreanto.dev/es/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/support/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/support/" />
+  </url>
 </urlset>

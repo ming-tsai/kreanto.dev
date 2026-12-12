@@ -11,7 +11,21 @@ export function localeFromPath(path: string): Locale {
   return path === '/es' || path.startsWith('/es/') ? 'es' : 'en'
 }
 
-export const pathFor: Record<Locale, string> = { en: '/', es: '/es/' }
+export type Page = 'home' | 'support'
+
+/** The support page lives at /support/ (and /es/support/). */
+export function pageFromPath(path: string): Page {
+  return /\/support\/?$/.test(path) ? 'support' : 'home'
+}
+
+const PATHS: Record<Page, Record<Locale, string>> = {
+  home: { en: '/', es: '/es/' },
+  support: { en: '/support/', es: '/es/support/' },
+}
+
+export function pathFor(locale: Locale, page: Page = 'home'): string {
+  return PATHS[page][locale]
+}
 
 export const UiContext = createContext<Strings>(en)
 
@@ -30,8 +44,8 @@ export function rememberLocale(l: Locale) {
 }
 
 /** Keeps the document in step with the language, since the HTML file was loaded in the other one. */
-export function applyLocale(l: Locale) {
-  const m = strings[l].meta
+export function applyLocale(l: Locale, page: Page = 'home') {
+  const m = page === 'support' ? strings[l].support.meta : strings[l].meta
   document.documentElement.lang = l
   document.title = m.title
   document
@@ -39,5 +53,5 @@ export function applyLocale(l: Locale) {
     ?.setAttribute('content', m.description)
   document
     .querySelector('link[rel="canonical"]')
-    ?.setAttribute('href', `https://kreanto.dev${pathFor[l]}`)
+    ?.setAttribute('href', `https://kreanto.dev${pathFor(l, page)}`)
 }

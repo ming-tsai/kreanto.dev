@@ -3,12 +3,14 @@ import { profiles } from '@/lib/profile'
 import {
   applyLocale,
   localeFromPath,
+  pageFromPath,
   pathFor,
   rememberLocale,
   strings,
   UiContext,
   useUi,
   type Locale,
+  type Page,
 } from '@/i18n'
 import { commandFor } from '@/lib/commands'
 import { isOverdue, projectsByLocale } from '@/lib/projects'
@@ -143,6 +145,201 @@ function Logo({ className }: { className?: string }) {
   )
 }
 
+const KOFI_URL = 'https://ko-fi.com/kreanto'
+
+function Icon({ children }: { children: React.ReactNode }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {children}
+    </svg>
+  )
+}
+
+function FolderIcon() {
+  return (
+    <Icon>
+      <path d="M1.8 4.2h4l1.4 1.6h7v7.4H1.8z" />
+    </Icon>
+  )
+}
+
+function FileIcon() {
+  return (
+    <Icon>
+      <path d="M4 1.8h5l3 3v9.4H4z" />
+      <path d="M9 1.8v3h3" />
+    </Icon>
+  )
+}
+
+function GithubIcon() {
+  return (
+    <Icon>
+      <circle cx="4.5" cy="3.5" r="1.6" />
+      <circle cx="4.5" cy="12.5" r="1.6" />
+      <circle cx="11.5" cy="6" r="1.6" />
+      <path d="M4.5 5.1v5.8M11.5 7.6c0 2.4-2.6 2.2-7 3" />
+    </Icon>
+  )
+}
+
+function LinkedinIcon() {
+  return (
+    <Icon>
+      <rect x="2" y="5" width="12" height="8" rx="1.5" />
+      <path d="M6 5V3.5A1 1 0 0 1 7 2.5h2a1 1 0 0 1 1 1V5" />
+      <path d="M2 9h12" />
+    </Icon>
+  )
+}
+
+const LINK_ICONS: Record<string, () => React.ReactNode> = {
+  GitHub: GithubIcon,
+  LinkedIn: LinkedinIcon,
+}
+
+function KofiIcon() {
+  return (
+    <Icon>
+      <path d="M3 6h7v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" />
+      <path d="M10 7h1a1.3 1.3 0 0 1 0 2.6h-1" />
+      <path d="M5 2.5v1.2M7.5 2v1.6" />
+    </Icon>
+  )
+}
+
+function Support() {
+  const ui = useUi()
+  const t = ui.support
+  const card =
+    'flex flex-col gap-4 rounded-xl border border-white/10 bg-card p-[18px] md:p-6'
+  const cmd = 'font-mono text-sm font-normal text-muted-foreground'
+  return (
+    <>
+      <section className="flex flex-col gap-[18px]">
+        <p className="font-mono text-xs text-muted-foreground sm:text-[13px]">
+          {t.comment}
+        </p>
+        <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] md:text-[52px]">
+          {t.title}
+          <br />
+          <span className="text-muted-foreground">{t.subtitle}</span>
+        </h1>
+        <p className="max-w-[620px] text-base leading-[1.65] text-[#a3a8b0]">
+          {t.intro}
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4" aria-labelledby="ways">
+        <h2 id="ways" className={cmd}>
+          <span className="sr-only">{t.ways}</span>
+          <span aria-hidden>{t.waysCommand}</span>
+        </h2>
+        <article className={`${card} md:max-w-[536px]`}>
+          <div className="flex items-center justify-between gap-2.5 font-mono text-xs text-muted-foreground">
+            <span>{ui.supportLink}</span>
+            <span className="rounded-full border border-white/14 px-2.5 py-[3px]">
+              {t.kofiTag}
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 48 48"
+              fill="none"
+              stroke="#f5a524"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="M8 20h24v10a10 10 0 0 1-10 10h-4A10 10 0 0 1 8 30V20z" />
+              <path d="M32 24h4a4 4 0 0 1 0 8h-4" />
+              <path d="M14 10v4M20 8v6M26 10v4" />
+            </svg>
+            <h3 className="text-2xl font-semibold tracking-[-0.01em]">Ko-fi</h3>
+          </div>
+          <p className="text-[15px] leading-[1.55] text-[#a3a8b0]">
+            {t.kofiText}
+          </p>
+          <p className="font-mono text-[13px] text-muted-foreground">
+            {t.kofiCommand}
+          </p>
+          <a
+            href={KOFI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center self-start rounded-[10px] border border-primary px-5 font-mono text-sm hover:bg-primary hover:text-primary-foreground hover:no-underline"
+          >
+            {t.kofiButton} ↗
+          </a>
+        </article>
+      </section>
+
+      <section className="flex flex-col gap-3.5" aria-labelledby="goes">
+        <h2 id="goes" className={cmd}>
+          <span className="sr-only">{t.goes}</span>
+          <span aria-hidden>{t.goesCommand}</span>
+        </h2>
+        <ul className="flex flex-col gap-2.5 text-[15px] leading-normal">
+          {[
+            <>{t.goesHosting}</>,
+            <>
+              {t.goesFreeBefore}
+              <a href="https://mealcanza.do" target="_blank" rel="noopener noreferrer">
+                Me Alcanza
+              </a>
+              {t.goesFreeAfter}
+            </>,
+            <>{t.goesBuilds}</>,
+          ].map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span aria-hidden className="font-mono text-emerald-400">
+                ✓
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        className="flex flex-col gap-3 rounded-xl border border-white/10 p-[18px] md:p-6"
+        aria-labelledby="other"
+      >
+        <h2 id="other" className={cmd}>
+          <span className="sr-only">{t.other}</span>
+          <span aria-hidden>{t.otherCommand}</span>
+        </h2>
+        <p className="text-[15px] leading-relaxed text-[#a3a8b0]">
+          {t.otherBefore}
+          <a
+            href="https://github.com/ming-tsai/kreanto.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          {t.otherMiddle}
+          <a href="https://mealcanza.do">Me Alcanza</a>
+          {t.otherAfter}
+        </p>
+      </section>
+    </>
+  )
+}
+
 const LANGUAGES: { code: Locale; label: string; name: string }[] = [
   { code: 'es', label: 'ES', name: 'Español' },
   { code: 'en', label: 'EN', name: 'English' },
@@ -150,9 +347,11 @@ const LANGUAGES: { code: Locale; label: string; name: string }[] = [
 
 function LanguageSwitch({
   locale,
+  page,
   onChange,
 }: {
   locale: Locale
+  page: Page
   onChange: (l: Locale) => void
 }) {
   const ui = useUi()
@@ -171,7 +370,7 @@ function LanguageSwitch({
       {LANGUAGES.map((l) => (
         <a
           key={l.code}
-          href={pathFor[l.code]}
+          href={pathFor(l.code, page)}
           hrefLang={l.code}
           lang={l.code}
           aria-label={l.name}
@@ -199,8 +398,12 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>(() =>
     localeFromPath(window.location.pathname),
   )
+  const [page, setPage] = useState<Page>(() =>
+    pageFromPath(window.location.pathname),
+  )
   const [filter, setFilter] = useState<Status | 'all'>('all')
   const [tab, setTab] = useState<'readme' | 'projects'>('readme')
+  const onSupport = page === 'support'
   const ui = strings[locale]
   const profile = profiles[locale]
   const projects = projectsByLocale[locale]
@@ -218,8 +421,10 @@ export default function App() {
   useEffect(() => {
     const onPop = () => {
       const l = localeFromPath(window.location.pathname)
-      applyLocale(l)
+      const p = pageFromPath(window.location.pathname)
+      applyLocale(l, p)
       setLocale(l)
+      setPage(p)
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
@@ -227,6 +432,7 @@ export default function App() {
 
   // The tab strip follows the section in view.
   useEffect(() => {
+    if (page !== 'home') return
     const projectsEl = document.getElementById('projects')
     if (!projectsEl) return
     const onScroll = () =>
@@ -238,12 +444,12 @@ export default function App() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [page])
 
   function changeLocale(l: Locale) {
     rememberLocale(l)
-    applyLocale(l)
-    window.history.pushState(null, '', pathFor[l])
+    applyLocale(l, page)
+    window.history.pushState(null, '', pathFor(l, page))
     setLocale(l)
   }
 
@@ -261,23 +467,35 @@ export default function App() {
       <div className="mx-auto flex max-w-[1120px] flex-col gap-5 px-4 py-5 sm:gap-7 sm:px-12 sm:py-10">
         <header className="flex items-center justify-between gap-3">
           <a
-            href={pathFor[locale]}
+            href={pathFor(locale)}
             className="flex items-center gap-2.5 font-mono text-sm text-primary sm:gap-3 sm:text-[15px]"
           >
             <Logo className="size-8 sm:size-9" />
             kreanto.dev
           </a>
-          <LanguageSwitch locale={locale} onChange={changeLocale} />
+          <LanguageSwitch locale={locale} page={page} onChange={changeLocale} />
         </header>
 
         <div className="overflow-hidden rounded-[14px] border border-white/10 bg-[#0f1217]">
           <div className="flex items-stretch overflow-x-auto border-b border-white/[0.08] bg-card font-mono text-[13px]">
             <WindowDots />
-            <a href="#readme" className={tabClass(tab === 'readme')}>
+            <a
+              href={onSupport ? pathFor(locale) : '#readme'}
+              className={tabClass(!onSupport && tab === 'readme')}
+            >
               README.md
             </a>
-            <a href="#projects" className={tabClass(tab === 'projects')}>
+            <a
+              href={onSupport ? `${pathFor(locale)}#projects` : '#projects'}
+              className={tabClass(!onSupport && tab === 'projects')}
+            >
               projects/
+            </a>
+            <a
+              href={pathFor(locale, 'support')}
+              className={tabClass(onSupport)}
+            >
+              {ui.supportTab}
             </a>
           </div>
 
@@ -286,37 +504,83 @@ export default function App() {
               <div className="mb-2 text-[11px] tracking-[0.12em]">
                 {ui.explorer}
               </div>
-              <div className="text-foreground">▾ kreanto</div>
-              <a href="#readme" className="pl-4 text-primary hover:no-underline">
+              <div className="flex items-center gap-2 text-foreground">
+                ▾ <FolderIcon />
+                kreanto
+              </div>
+              <a
+                href={onSupport ? pathFor(locale) : '#readme'}
+                className={`flex items-center gap-2 pl-4 hover:no-underline ${onSupport ? 'text-muted-foreground' : 'text-primary'}`}
+              >
+                <FileIcon />
                 README.md
               </a>
-              <div className="pl-4">▾ projects/</div>
-              {active.map((p) => (
-                <div key={p.id} className="flex items-center gap-2 pl-8">
-                  <Dot className={DOT[p.status]} />
-                  {p.id}
-                </div>
-              ))}
-              {counts.archived ? (
-                <div className="pl-4">+ {counts.archived} archived</div>
-              ) : null}
+              {onSupport ? (
+                <a
+                  href={`${pathFor(locale)}#projects`}
+                  className="flex items-center gap-2 pl-4 text-muted-foreground hover:no-underline"
+                >
+                  ▸ <FolderIcon />
+                  projects/ <span>({projects.length})</span>
+                </a>
+              ) : (
+                <>
+                  <div className="flex items-center gap-2 pl-4">
+                    ▾ <FolderIcon />
+                    projects/
+                  </div>
+                  {active.map((p) => (
+                    <div key={p.id} className="flex items-center gap-2 pl-8">
+                      <Dot className={DOT[p.status]} />
+                      {p.id}
+                    </div>
+                  ))}
+                  {counts.archived ? (
+                    <div className="pl-4">+ {counts.archived} archived</div>
+                  ) : null}
+                </>
+              )}
+              <a
+                href={pathFor(locale, 'support')}
+                className={`flex items-center gap-2 pl-4 hover:no-underline ${onSupport ? 'text-primary' : 'text-foreground'}`}
+              >
+                ▾ <FolderIcon />
+                {ui.supportTab}
+              </a>
+              <a
+                href={KOFI_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 pl-8"
+              >
+                <KofiIcon />
+                {ui.supportLink} ↗
+              </a>
               <div className="mt-[18px] text-[11px] tracking-[0.12em]">
                 {ui.linksHeading}
               </div>
-              {profile.links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pl-4"
-                >
-                  {l.label} ↗
-                </a>
-              ))}
+              {profile.links.map((l) => {
+                const LinkIcon = LINK_ICONS[l.label]
+                return (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 pl-4"
+                  >
+                    {LinkIcon ? <LinkIcon /> : null}
+                    {l.label} ↗
+                  </a>
+                )
+              })}
             </aside>
 
             <main className="flex min-w-0 flex-1 flex-col gap-10 px-5 py-7 sm:px-8 md:gap-14 md:px-14 md:py-12">
+              {onSupport ? (
+                <Support />
+              ) : (
+                <>
               <section id="readme" className="flex flex-col gap-[18px] md:gap-5">
                 <p className="font-mono text-xs text-muted-foreground sm:text-[13px]">
                   {ui.whoami}
@@ -401,6 +665,8 @@ export default function App() {
                   ))}
                 </div>
               </section>
+                </>
+              )}
             </main>
           </div>
 
@@ -414,14 +680,20 @@ export default function App() {
               <span>{ui.archivedCount(counts.archived)}</span>
             ) : null}
             <a
+              href={pathFor(locale, 'support')}
+              className="hidden text-primary-foreground underline-offset-2 hover:underline sm:ml-auto sm:inline"
+            >
+              ♥ {ui.supportNav}
+            </a>
+            <a
               href="https://mealcanza.do/privacidad"
-              className="underline-offset-2 hover:underline sm:ml-auto"
+              className="text-primary-foreground underline-offset-2 hover:underline"
             >
               {ui.privacy}
             </a>
             <a
               href="https://mealcanza.do/terminos"
-              className="underline-offset-2 hover:underline"
+              className="text-primary-foreground underline-offset-2 hover:underline"
             >
               {ui.terms}
             </a>
