@@ -142,13 +142,13 @@ export const en = {
       {
         title: 'If you write to me',
         body: [
-          'Messages sent to contact@kreanto.dev are forwarded to my inbox through Cloudflare Email Routing. I use them only to reply, and I do not share them.',
+          'Messages sent to [contact@kreanto.dev](mailto:contact@kreanto.dev) are forwarded to my inbox through Cloudflare Email Routing. I use them only to reply, and I do not share them.',
         ],
       },
       {
         title: 'Other sites',
         body: [
-          'Links to GitHub, LinkedIn, Ko-fi and Me Alcanza take you to sites with their own policies. Me Alcanza has its own privacy page.',
+          'Links to [GitHub](https://github.com/ming-tsai), [LinkedIn](https://linkedin.com/in/ming-tsai), [Ko-fi](https://ko-fi.com/kreanto) and [Me Alcanza](https://mealcanza.do) take you to sites with their own policies.',
         ],
       },
       {

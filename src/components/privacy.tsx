@@ -1,6 +1,25 @@
 import { pathFor, useUi, type Locale } from '@/i18n'
 
 const section = 'flex flex-col gap-2.5 border-t border-white/[0.08] pt-6'
+/** Turns [text](url) in a paragraph into links. */
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
+    if (!m) return part
+    const external = m[2].startsWith('http')
+    return (
+      <a
+        key={i}
+        href={m[2]}
+        className="underline underline-offset-2"
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {m[1]}
+      </a>
+    )
+  })
+}
+
 const heading = 'font-mono text-sm font-normal text-muted-foreground'
 
 export function Privacy({ locale }: { locale: Locale }) {
@@ -22,7 +41,7 @@ export function Privacy({ locale }: { locale: Locale }) {
           <h2 className={heading}>{s.title}</h2>
           {s.body.map((p) => (
             <p key={p} className="leading-relaxed">
-              {p}
+              {withLinks(p)}
             </p>
           ))}
         </section>

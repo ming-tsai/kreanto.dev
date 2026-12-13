@@ -142,13 +142,13 @@ export const es: Strings = {
       {
         title: 'Si me escribes',
         body: [
-          'Los mensajes a contact@kreanto.dev se reenvían a mi bandeja con Cloudflare Email Routing. Los uso solo para responderte y no los comparto.',
+          'Los mensajes a [contact@kreanto.dev](mailto:contact@kreanto.dev) se reenvían a mi bandeja con Cloudflare Email Routing. Los uso solo para responderte y no los comparto.',
         ],
       },
       {
         title: 'Otros sitios',
         body: [
-          'Los enlaces a GitHub, LinkedIn, Ko-fi y Me Alcanza te llevan a sitios con sus propias políticas. Me Alcanza tiene su propia página de privacidad.',
+          'Los enlaces a [GitHub](https://github.com/ming-tsai), [LinkedIn](https://linkedin.com/in/ming-tsai), [Ko-fi](https://ko-fi.com/kreanto) y [Me Alcanza](https://mealcanza.do) te llevan a sitios con sus propias políticas.',
         ],
       },
       {
