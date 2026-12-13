@@ -107,8 +107,59 @@ export const es: Strings = {
   kreantoProject: 'un proyecto de Kreanto',
   archivedMore: (n) => `+ ${n} archivados`,
   supportNav: 'apoyo',
+  privacyNav: 'Privacidad',
   supportTab: 'supports/',
   supportLink: 'ko-fi.link',
+  privacy: {
+    meta: {
+      title: 'Privacidad | Kreanto',
+      description:
+        'Qué recoge kreanto.dev (casi nada), qué usa para contar visitas y cómo contactarme.',
+    },
+    tab: 'privacy.md',
+    title: 'Privacidad',
+    lead: 'Este sitio recoge casi nada. Aquí está exactamente lo que hace.',
+    updated: 'Última actualización: 13 de diciembre de 2026',
+    sections: [
+      {
+        title: 'Qué recojo',
+        body: [
+          'No hay cuentas, ni formularios, ni cookies propias. Puedes leer todo sin decirme quién eres.',
+        ],
+      },
+      {
+        title: 'Contar visitas',
+        body: [
+          'El sitio usa Cloudflare Web Analytics para contar visitas: qué páginas se leen, desde qué país y en qué tipo de dispositivo. No usa cookies, no te sigue por otros sitios y no arma un perfil tuyo.',
+        ],
+      },
+      {
+        title: 'Tu idioma',
+        body: [
+          'Si eliges un idioma, la elección se guarda en tu propio navegador para que el sitio abra así la próxima vez. Nunca sale de tu dispositivo.',
+        ],
+      },
+      {
+        title: 'Si me escribes',
+        body: [
+          'Los mensajes a [contact@kreanto.dev](mailto:contact@kreanto.dev) se reenvían a mi bandeja con Cloudflare Email Routing. Los uso solo para responderte y no los comparto.',
+        ],
+      },
+      {
+        title: 'Otros sitios',
+        body: [
+          'Los enlaces a [GitHub](https://github.com/ming-tsai), [LinkedIn](https://linkedin.com/in/ming-tsai), [Ko-fi](https://ko-fi.com/kreanto) y [Me Alcanza](https://mealcanza.do) te llevan a sitios con sus propias políticas.',
+        ],
+      },
+      {
+        title: 'Anuncios',
+        body: [
+          'Hoy este sitio no muestra anuncios. Si eso cambia, esta página lo dirá antes.',
+        ],
+      },
+    ],
+    back: '← Volver al inicio',
+  },
   support: {
     meta: {
       title: 'Apoya Kreanto | Kreanto',

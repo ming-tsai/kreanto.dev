@@ -11,11 +11,12 @@ export function localeFromPath(path: string): Locale {
   return path === '/es' || path.startsWith('/es/') ? 'es' : 'en'
 }
 
-export type Page = 'home' | 'support' | 'case'
+export type Page = 'home' | 'support' | 'case' | 'privacy'
 
 /** The support page lives at /support/ (and /es/support/). */
 export function pageFromPath(path: string): Page {
   if (/\/case\/me-alcanza\/?$/.test(path)) return 'case'
+  if (/\/privacy\/?$/.test(path)) return 'privacy'
   return /\/support\/?$/.test(path) ? 'support' : 'home'
 }
 
@@ -23,6 +24,7 @@ const PATHS: Record<Page, Record<Locale, string>> = {
   home: { en: '/', es: '/es/' },
   support: { en: '/support/', es: '/es/support/' },
   case: { en: '/case/me-alcanza/', es: '/es/case/me-alcanza/' },
+  privacy: { en: '/privacy/', es: '/es/privacy/' },
 }
 
 export function pathFor(locale: Locale, page: Page = 'home'): string {
@@ -52,7 +54,9 @@ export function applyLocale(l: Locale, page: Page = 'home') {
       ? strings[l].support.meta
       : page === 'case'
         ? strings[l].caseStudy.meta
-        : strings[l].meta
+        : page === 'privacy'
+          ? strings[l].privacy.meta
+          : strings[l].meta
   document.documentElement.lang = l
   document.title = m.title
   document

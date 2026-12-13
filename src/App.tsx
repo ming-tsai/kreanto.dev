@@ -20,6 +20,7 @@ import { EMAIL, mailto } from '@/lib/site'
 import { ContactSection, ContactStrip, MailIcon } from '@/components/contact'
 import { SHOW_TODO, Todo } from '@/components/todo'
 import { CaseStudy } from '@/components/case-study'
+import { Privacy } from '@/components/privacy'
 import { cases, hasCase } from '@/lib/case'
 import { Highlights, WorkWithMe, hasWork } from '@/components/work'
 
@@ -446,6 +447,8 @@ export default function App() {
   const [tab, setTab] = useState<Section>('readme')
   const onSupport = page === 'support'
   const onCase = page === 'case'
+  const onPrivacy = page === 'privacy'
+  const onSub = onCase || onPrivacy
   const ui = strings[locale]
   const profile = profiles[locale]
   const projects = projectsByLocale[locale]
@@ -561,7 +564,7 @@ export default function App() {
         <div className="overflow-clip rounded-[14px] border border-white/10 bg-[#0f1217]">
           <div ref={tabsRef} className="sticky top-0 z-20 flex items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-white/[0.08] bg-card font-mono text-[13px]">
             <WindowDots />
-            {onCase ? (
+            {onSub ? (
               <>
                 <a href={pathFor(locale)} {...tabProps(false)}>
                   README.md
@@ -569,10 +572,12 @@ export default function App() {
                 <a href={`${pathFor(locale)}#projects`} {...tabProps(false)}>
                   projects/
                 </a>
-                <span {...tabProps(true)}>{ui.caseStudy.tab}</span>
+                <span {...tabProps(true)}>
+                  {onPrivacy ? ui.privacy.tab : ui.caseStudy.tab}
+                </span>
               </>
             ) : null}
-            {onCase ? null : (
+            {onSub ? null : (
             <>
             <a
               href={onSupport ? pathFor(locale) : '#readme'}
@@ -605,7 +610,7 @@ export default function App() {
           </div>
 
           <div className="flex items-stretch">
-            {onCase ? null : (
+            {onSub ? null : (
             <div className="hidden w-[230px] flex-none border-r border-white/[0.08] lg:block">
               <aside className="sticky top-16 flex flex-col gap-0.5 px-3 py-5 font-mono text-[13px] text-muted-foreground">
                 <div className="mx-1 mb-2 text-[11px] tracking-[0.12em]">
@@ -694,6 +699,8 @@ export default function App() {
             <main className="flex min-w-0 flex-1 flex-col gap-12 px-5 py-7 sm:px-8 md:gap-16 md:px-14 md:py-12">
               {onSupport ? (
                 <Support />
+              ) : onPrivacy ? (
+                <Privacy locale={locale} />
               ) : onCase ? (
                 <CaseStudy locale={locale} links={profile.links} />
               ) : (
@@ -725,19 +732,19 @@ export default function App() {
                     </ul>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 font-mono text-[13px]">
                       <span className="text-muted-foreground">{ui.stackLabel}</span>
-                      <span className="rounded-lg border border-primary/60 px-3 py-1.5 text-primary">
+                      <span className="inline-flex min-h-11 items-center font-light text-primary">
                         {profile.stack.join(' · ')}
                       </span>
                       {profile.cv ? (
                         <a
                           href={profile.cv}
                           download
-                          className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-primary/60 px-[18px] text-sm hover:bg-primary hover:text-primary-foreground hover:no-underline sm:ml-auto"
+                          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3 text-primary-foreground hover:bg-primary/85 hover:no-underline sm:ml-auto"
                         >
                           ⤓ {ui.cv}
                         </a>
                       ) : SHOW_TODO ? (
-                        <span className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-primary/60 px-[18px] text-sm sm:ml-auto">
+                        <span className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3 text-primary-foreground hover:bg-primary/85 hover:no-underline sm:ml-auto">
                           ⤓ {ui.cv} <Todo>file</Todo>
                         </span>
                       ) : null}
@@ -748,10 +755,17 @@ export default function App() {
                       {profile.bio.map((p) => (
                         <p key={p}>{p}</p>
                       ))}
-                      <p className="font-mono text-xs text-muted-foreground sm:text-[13px]">
-                        {profile.languages.map((l) => l.name).join(' · ')}
-                      </p>
                     </div>
+                    <ul className="flex flex-col gap-1 font-mono text-xs text-muted-foreground sm:flex-row sm:flex-wrap sm:text-[13px]">
+                      {profile.languages.map((l) => (
+                        <li
+                          key={l.name}
+                          className="sm:not-last:after:mx-2 sm:not-last:after:content-['·']"
+                        >
+                          {l.name} ({l.level})
+                        </li>
+                      ))}
+                    </ul>
                   </section>
 
                   {showWork ? <WorkWithMe profile={profile} /> : null}
@@ -816,6 +830,12 @@ export default function App() {
               className="inline-flex min-h-11 items-center text-primary-foreground underline sm:ml-auto"
             >
               ♥ {ui.supportNav}
+            </a>
+            <a
+              href={pathFor(locale, 'privacy')}
+              className="inline-flex min-h-11 items-center text-primary-foreground underline"
+            >
+              {ui.privacyNav}
             </a>
             <span className="hidden sm:inline">© {new Date().getFullYear()} Kreanto</span>
           </footer>

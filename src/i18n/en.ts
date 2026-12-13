@@ -107,8 +107,59 @@ export const en = {
   kreantoProject: 'a Kreanto project',
   archivedMore: (n: number) => `+ ${n} archived`,
   supportNav: 'support',
+  privacyNav: 'Privacy',
   supportTab: 'supports/',
   supportLink: 'ko-fi.link',
+  privacy: {
+    meta: {
+      title: 'Privacy | Kreanto',
+      description:
+        'What kreanto.dev collects (almost nothing), what it uses to count visits, and how to reach me.',
+    },
+    tab: 'privacy.md',
+    title: 'Privacy',
+    lead: 'This site collects almost nothing. Here is exactly what it does.',
+    updated: 'Last updated: December 13, 2026',
+    sections: [
+      {
+        title: 'What I collect',
+        body: [
+          'No accounts, no forms, no cookies of my own. You can read everything here without telling me who you are.',
+        ],
+      },
+      {
+        title: 'Counting visits',
+        body: [
+          'The site uses Cloudflare Web Analytics to count visits: which pages are read, from which country, on which kind of device. It does not use cookies, does not follow you across other sites and does not build a profile of you.',
+        ],
+      },
+      {
+        title: 'Your language',
+        body: [
+          'If you pick a language, the choice is saved in your own browser so the site opens in it next time. It never leaves your device.',
+        ],
+      },
+      {
+        title: 'If you write to me',
+        body: [
+          'Messages sent to [contact@kreanto.dev](mailto:contact@kreanto.dev) are forwarded to my inbox through Cloudflare Email Routing. I use them only to reply, and I do not share them.',
+        ],
+      },
+      {
+        title: 'Other sites',
+        body: [
+          'Links to [GitHub](https://github.com/ming-tsai), [LinkedIn](https://linkedin.com/in/ming-tsai), [Ko-fi](https://ko-fi.com/kreanto) and [Me Alcanza](https://mealcanza.do) take you to sites with their own policies.',
+        ],
+      },
+      {
+        title: 'Ads',
+        body: [
+          'This site shows no ads today. If that changes, this page will say so before it does.',
+        ],
+      },
+    ],
+    back: '← Back to home',
+  },
   support: {
     meta: {
       title: 'Support Kreanto | Kreanto',

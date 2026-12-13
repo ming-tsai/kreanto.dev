@@ -16,15 +16,15 @@
   "languages": [
     {
       "name": "Spanish",
-      "level": "Professional working proficiency"
+      "level": "professional"
     },
     {
       "name": "Mandarin Chinese",
-      "level": "Native"
+      "level": "native"
     },
     {
       "name": "English",
-      "level": "Professional working proficiency"
+      "level": "professional"
     }
   ],
   "links": [
@@ -40,9 +40,10 @@
   "stack": [
     "C#",
     ".NET",
+    "TypeScript",
     "Node.js",
-    "Vue.js",
-    "CI/CD"
+    "Python",
+    "React Native"
   ],
   "highlights": [
     {
@@ -58,8 +59,8 @@
       "label": "live at mealcanza.do: a free app that estimates Dominican Republic inflation from your own spending"
     }
   ],
-  "availability": "Open to contact: write me if you have something to build",
-  "cv": "/ming-tsai-cv-en.pdf",
+  "availability": "Open to senior remote roles and projects. Write me.",
+  "cv": "/ming-tsai-cv-en-2026-12.pdf",
   "work": {
     "take": [
       "Web MVPs: from idea to a first working version",
