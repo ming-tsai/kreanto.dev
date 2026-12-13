@@ -16,7 +16,7 @@
   "languages": [
     {
       "name": "Spanish",
-      "level": "professional"
+      "level": "native"
     },
     {
       "name": "Mandarin Chinese",
@@ -24,7 +24,7 @@
     },
     {
       "name": "English",
-      "level": "professional"
+      "level": "C1 (full professional proficiency)"
     }
   ],
   "links": [
@@ -42,8 +42,9 @@
     ".NET",
     "TypeScript",
     "Node.js",
+    "React",
     "Python",
-    "React Native"
+    "Azure"
   ],
   "highlights": [
     {
@@ -51,8 +52,8 @@
       "label": "developers I lead, with code reviews and coding standards"
     },
     {
-      "value": "AI agent",
-      "label": "built in Python to resolve, route or escalate customer support tickets"
+      "value": "80%+",
+      "label": "of the tickets in its target category resolved by the AI support agent I built in Python (earlier measurement)"
     },
     {
       "value": "Me Alcanza",

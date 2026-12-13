@@ -34,6 +34,7 @@ export const es: Strings = {
       'Ming Tsai, desarrollador full-stack y líder de equipo que usa IA para mejorar la calidad del código. Kreanto: ideas de software, lo que se está construyendo, lo que funciona y lo que se archivó.',
   },
   language: 'Idioma',
+  replyTime: 'Respondo en 1 a 2 días hábiles.',
   contactHint: '¿Tienes una idea, un equipo al que sumarme o un rol por cubrir? Escríbeme.',
   contactWork: 'Trabajemos juntos',
   contactSubject: 'Trabajemos juntos',

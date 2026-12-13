@@ -149,7 +149,14 @@ function ProjectRow({ project, locale }: { project: Project; locale: Locale }) {
       </div>
       <div className="flex flex-col gap-2 font-mono text-xs text-muted-foreground">
         {project.stack?.length ? (
-          <p className="leading-relaxed">{project.stack.join(' · ')}</p>
+          <p className="flex flex-wrap gap-x-1.5 leading-relaxed">
+            {project.stack.map((t, i) => (
+              <span key={t} className="whitespace-nowrap">
+                {i > 0 ? '· ' : ''}
+                {t}
+              </span>
+            ))}
+          </p>
         ) : null}
         <p>
           {archived
@@ -443,6 +450,12 @@ export default function App() {
     pageFromPath(window.location.pathname),
   )
   const tabsRef = useRef<HTMLDivElement>(null)
+  const [fade, setFade] = useState(false)
+  // The fade at the right edge of the tab strip shows while there are more tabs to scroll to.
+  const updateFade = () => {
+    const el = tabsRef.current
+    if (el) setFade(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  }
   const [filter, setFilter] = useState<Status | 'all'>('all')
   const [tab, setTab] = useState<Section>('readme')
   const onSupport = page === 'support'
@@ -500,6 +513,8 @@ export default function App() {
     })
   }, [page, tab, locale])
 
+  useEffect(updateFade, [page, locale])
+
   // The tab strip and the explorer follow the section in view.
   useEffect(() => {
     if (page !== 'home') return
@@ -528,7 +543,7 @@ export default function App() {
   }
 
   const tabClass = (on: boolean) =>
-    `flex min-h-11 flex-none items-center px-4 hover:no-underline sm:px-[18px] ${
+    `flex min-h-11 flex-none items-center px-3 hover:no-underline sm:px-[18px] ${
       on
         ? 'border-t-2 border-primary bg-[#0f1217] text-foreground'
         : 'border-t-2 border-transparent text-muted-foreground'
@@ -562,7 +577,8 @@ export default function App() {
         </header>
 
         <div className="overflow-clip rounded-[14px] border border-white/10 bg-[#0f1217]">
-          <div ref={tabsRef} className="sticky top-0 z-20 flex items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-white/[0.08] bg-card font-mono text-[13px]">
+          <div className="sticky top-0 z-20">
+          <div ref={tabsRef} onScroll={updateFade} className="flex items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-white/[0.08] bg-card font-mono text-[13px]">
             <WindowDots />
             {onSub ? (
               <>
@@ -607,6 +623,13 @@ export default function App() {
             </a>
             </>
             )}
+          </div>
+          {fade ? (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-card to-transparent sm:hidden"
+            />
+          ) : null}
           </div>
 
           <div className="flex items-stretch">
@@ -732,8 +755,13 @@ export default function App() {
                     </ul>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 font-mono text-[13px]">
                       <span className="text-muted-foreground">{ui.stackLabel}</span>
-                      <span className="inline-flex min-h-11 items-center font-light text-primary">
-                        {profile.stack.join(' · ')}
+                      <span className="inline-flex min-h-11 flex-wrap items-center gap-x-1.5 font-light text-primary">
+                        {profile.stack.map((t, i) => (
+                          <span key={t} className="whitespace-nowrap">
+                            {i > 0 ? '· ' : ''}
+                            {t}
+                          </span>
+                        ))}
                       </span>
                       {profile.cv ? (
                         <a
@@ -762,7 +790,7 @@ export default function App() {
                           key={l.name}
                           className="sm:not-last:after:mx-2 sm:not-last:after:content-['·']"
                         >
-                          {l.name} ({l.level})
+                          {l.name}: {l.level}
                         </li>
                       ))}
                     </ul>

@@ -34,6 +34,7 @@ export const en = {
       "Ming Tsai, full-stack developer and team lead using AI for code quality. Kreanto: software ideas, what's being built, what works, what was archived.",
   },
   language: 'Language',
+  replyTime: 'I reply within 1–2 business days.',
   contactHint: 'Got an idea, a team to join or a role to fill? Write to me.',
   contactWork: 'Work with me',
   contactSubject: 'Working together',

@@ -5,7 +5,8 @@
   },
   "me-alcanza": {
     "description": "Una app gratuita que estima la inflación de República Dominicana a partir de tu propio gasto y la compara con el índice del Banco Central.",
-    "next": "Sacar la versión 2."
+    "next": "Sacar la versión 2.",
+    "helpWith": "probar la app y contarme qué falla o confunde."
   },
   "cron-dynamically": {
     "description": "Un laboratorio para configurar tareas cron mediante un archivo YAML, con node-cron.",
