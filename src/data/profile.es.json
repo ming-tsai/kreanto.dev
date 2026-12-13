@@ -1,5 +1,5 @@
 {
-  "headline": "Developer Lead que construye ideas de software a la vista de todos.",
+  "headline": "Developer Lead. Construyo software en público.",
   "chips": [
     "Santo Domingo, RD",
     "UTC-4 · remoto",
@@ -15,15 +15,15 @@
   "languages": [
     {
       "name": "Español",
-      "level": "Dominio profesional"
+      "level": "profesional"
     },
     {
       "name": "Chino mandarín",
-      "level": "Nativo"
+      "level": "nativo"
     },
     {
       "name": "Inglés",
-      "level": "Dominio profesional"
+      "level": "profesional"
     }
   ],
   "highlights": [
@@ -40,8 +40,8 @@
       "label": "en vivo en mealcanza.do: una app gratuita que estima la inflación de República Dominicana a partir de tu propio gasto"
     }
   ],
-  "availability": "Abierto a contacto: escríbeme si tienes algo que implementar",
-  "cv": "/ming-tsai-cv-es.pdf",
+  "availability": "Abierto a roles senior remotos y proyectos. Escríbeme.",
+  "cv": "/ming-tsai-cv-es-2026-12.pdf",
   "work": {
     "take": [
       "MVPs web: de la idea a una primera versión que funciona",

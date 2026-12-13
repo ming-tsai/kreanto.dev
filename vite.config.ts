@@ -118,6 +118,8 @@ export default defineConfig({
         support: path.resolve(import.meta.dirname, 'support/index.html'),
         esSupport: path.resolve(import.meta.dirname, 'es/support/index.html'),
         caseStudy: path.resolve(import.meta.dirname, 'case/me-alcanza/index.html'),
+        privacy: path.resolve(import.meta.dirname, 'privacy/index.html'),
+        esPrivacy: path.resolve(import.meta.dirname, 'es/privacy/index.html'),
         esCaseStudy: path.resolve(import.meta.dirname, 'es/case/me-alcanza/index.html'),
       },
     },

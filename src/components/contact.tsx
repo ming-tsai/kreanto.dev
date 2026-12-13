@@ -32,37 +32,43 @@ export function MailIcon({ className }: { className?: string }) {
 const btnFill =
   'inline-flex min-h-11 items-center justify-center rounded-[10px] bg-primary px-5 font-mono text-sm font-medium text-primary-foreground hover:no-underline hover:brightness-110'
 
+const btnSmall =
+  'inline-flex min-h-10 w-fit items-center justify-center rounded-lg bg-primary px-4 font-mono text-[13px] font-medium text-primary-foreground hover:no-underline hover:brightness-110'
+
 /** The way to reach me, near the top so every visitor sees it first. */
 export function ContactStrip({ links }: Pick<Profile, 'links'>) {
   const ui = useUi()
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-y border-white/12 py-2.5">
-      <p className="min-w-60 flex-[1_1_240px] text-[15px] leading-normal">
-        {ui.contactHint}
-      </p>
+    <div className="grid gap-x-8 gap-y-1 border-y border-white/12 py-2.5 sm:grid-cols-[1fr_auto] sm:items-center">
+      <p className="text-[15px] leading-normal">{ui.contactHint}</p>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <a
+          href={mailto()}
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-foreground hover:no-underline"
+        >
+          <MailIcon className="text-primary" />
+          {EMAIL}
+        </a>
+        <span className="inline-flex gap-4 font-mono text-sm">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center"
+            >
+              {l.label} ↗
+            </a>
+          ))}
+        </span>
+      </div>
       <a
-        href={mailto()}
-        className="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-foreground hover:no-underline"
+        href="#contact"
+        className={`${btnSmall} mt-1 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0`}
       >
-        <MailIcon className="text-primary" />
-        {EMAIL}
-      </a>
-      <a href="#contact" className={btnFill}>
         {ui.contactWork}
       </a>
-      <span className="inline-flex gap-4 font-mono text-sm">
-        {links.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center"
-          >
-            {l.label} ↗
-          </a>
-        ))}
-      </span>
     </div>
   )
 }

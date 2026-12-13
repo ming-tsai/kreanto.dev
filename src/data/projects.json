@@ -10,6 +10,7 @@
     "updated": "2026-12-05",
     "nextBy": null,
     "stack": [
+      "React Native",
       "Expo",
       "TypeScript",
       "Cloudflare"

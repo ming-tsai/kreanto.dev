@@ -30,4 +30,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/case/me-alcanza/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/case/me-alcanza/" />
   </url>
+  <url>
+    <loc>https://kreanto.dev/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/privacy/" />
+  </url>
+  <url>
+    <loc>https://kreanto.dev/es/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/privacy/" />
+  </url>
 </urlset>
