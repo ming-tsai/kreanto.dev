@@ -40,7 +40,10 @@ export function ContactStrip({ links }: Pick<Profile, 'links'>) {
   const ui = useUi()
   return (
     <div className="grid gap-x-8 gap-y-1 border-y border-white/12 py-2.5 sm:grid-cols-[1fr_auto] sm:items-center">
-      <p className="text-[15px] leading-normal">{ui.contactHint}</p>
+      <p className="text-[15px] leading-normal">
+        {ui.contactHint}
+        <span className="block font-mono text-[13px] text-muted-foreground">{ui.replyTime}</span>
+      </p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
         <a
           href={mailto()}

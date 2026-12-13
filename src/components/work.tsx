@@ -19,11 +19,11 @@ export function Highlights({ profile }: { profile: Profile }) {
       <p className="font-mono text-xs tracking-widest text-muted-foreground">
         {ui.highlights}
       </p>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5">
+      <ul className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
         {items.map((h) => (
           <li key={h.label} className={`${card} gap-2 p-[18px]`}>
             {h.value ? (
-              <span className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-primary">
+              <span className="text-[28px] leading-[1.1] break-words xl:text-[34px] font-semibold tracking-[-0.02em] text-primary">
                 {h.value}
               </span>
             ) : (

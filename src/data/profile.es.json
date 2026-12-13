@@ -15,7 +15,7 @@
   "languages": [
     {
       "name": "Español",
-      "level": "profesional"
+      "level": "nativo"
     },
     {
       "name": "Chino mandarín",
@@ -23,7 +23,7 @@
     },
     {
       "name": "Inglés",
-      "level": "profesional"
+      "level": "C1 (dominio profesional completo)"
     }
   ],
   "highlights": [
@@ -32,8 +32,8 @@
       "label": "desarrolladores que lidero, con revisiones de código y estándares"
     },
     {
-      "value": "Agente de IA",
-      "label": "creado en Python para resolver, enrutar o escalar tickets de soporte al cliente"
+      "value": "+80 %",
+      "label": "de los tickets de su categoría resueltos por el agente de IA de soporte que creé en Python (medición anterior)"
     },
     {
       "value": "Me Alcanza",
