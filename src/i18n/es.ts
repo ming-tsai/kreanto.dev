@@ -49,6 +49,7 @@ export const es: Strings = {
   takeH: 'Acepto',
   stepH: 'Primer paso',
   step1: 'Cuéntame qué quieres construir, en el formulario de abajo o por correo.',
+  step1Email: 'Cuéntame qué quieres construir, por correo.',
   writeMe: 'Escríbeme',
   hiddenNote: 'Nombre oculto hasta que se publique.',
   launch: 'Fecha:',

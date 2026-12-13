@@ -49,6 +49,7 @@ export const en = {
   takeH: 'I take on',
   stepH: 'First step',
   step1: 'Tell me what you want to build, in the form below or by email.',
+  step1Email: 'Tell me what you want to build, by email.',
   writeMe: 'Write to me',
   hiddenNote: 'Name hidden until it ships.',
   launch: 'Launch:',

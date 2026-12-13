@@ -1,3 +1,4 @@
+import { HAS_FORM } from '@/components/contact'
 import { SHOW_TODO, Todo } from '@/components/todo'
 import { useUi } from '@/i18n'
 import type { Profile } from '@/types'
@@ -74,7 +75,7 @@ export function WorkWithMe({ profile }: { profile: Profile }) {
         <div className={`${card} border-primary/40`}>
           <h3 className="font-mono text-sm font-medium text-primary">→ {ui.stepH}</h3>
           <ol className="flex list-decimal flex-col gap-2.5 pl-5 text-sm leading-normal">
-            <li>{ui.step1}</li>
+            <li>{HAS_FORM ? ui.step1 : ui.step1Email}</li>
             {steps.length
               ? steps.map((s) => <li key={s}>{s}</li>)
               : SHOW_TODO

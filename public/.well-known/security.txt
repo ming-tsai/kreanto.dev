@@ -1,0 +1,5 @@
+Contact: https://github.com/ming-tsai/kreanto.dev/security/advisories/new
+Contact: mailto:contact@kreanto.dev
+Expires: 2027-12-12T00:00:00.000Z
+Preferred-Languages: en, es
+Canonical: https://kreanto.dev/.well-known/security.txt
