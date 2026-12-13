@@ -1,19 +1,38 @@
 {
   "project-001": {
     "description": "Un test de psicología que termina en una sugerencia de carrera.",
-    "next": "Escribir las primeras 10 preguntas del test."
+    "next": "El diseño ya está hecho. Ahora toca codificarlo."
   },
   "me-alcanza": {
     "description": "Una app gratuita que estima la inflación de República Dominicana a partir de tu propio gasto y la compara con el índice del Banco Central.",
-    "next": "Agregar el índice de diciembre de 2026 y revisar el nuevo régimen tarifario."
+    "next": "Sacar la versión 2."
   },
-  "cron-dynamically": { "description": "Un laboratorio para gestionar tareas cron desde un archivo YAML, con node-cron." },
-  "public-apis-api": { "description": "Un scraper y una API hechos con TypeScript y Express para la lista public-apis." },
-  "pokegraph-api": { "description": "Una API GraphQL de Pokémon." },
-  "empirespuzzlesapi": { "description": "Una API web en .NET Core 3.1 sobre Heroku, construida con los datos de Empires & Puzzles." },
-  "vue-signalr-efcore": { "description": "Un laboratorio que combina SignalR, Vue y una API con EF Core." },
-  "vue-type-text": { "description": "Componentes tipados para Vue." },
-  "autosort.netcore": { "description": "Usa atributos de entidad para el ordenamiento por defecto en .NET." },
-  "dotnetexplorer": { "description": "Encuentra el comando de dotnet que necesitas sin buscarlo en la web." },
-  "reactjs-training": { "description": "Un repositorio de un curso de React.js." }
+  "cron-dynamically": {
+    "description": "Un laboratorio para configurar tareas cron mediante un archivo YAML, con node-cron.",
+    "learned": "Sacar el horario del código y ponerlo en un YAML hace los cambios fáciles. También hace fácil olvidar qué está corriendo."
+  },
+  "pokegraph-api": {
+    "description": "Una API GraphQL de Pokémon.",
+    "learned": "Con GraphQL el cliente pide justo los campos que necesita. Una API de Pokémon fue una forma divertida de verlo."
+  },
+  "empirespuzzlesapi": {
+    "description": "Una API web en .NET Core 3.1 sobre Heroku, construida con los datos de Empires & Puzzles.",
+    "learned": "Escribir una API es una cosa. Ponerla en línea para que otros la usen es donde estuvieron las lecciones de verdad."
+  },
+  "vue-type-text": {
+    "description": "Una librería de Vue que anima el texto para que parezca que se está escribiendo: T, Ty, Typ, Type.",
+    "learned": "Simular que se escribe es sobre todo cuestión de tiempo: mostrar una letra más, esperar, repetir. Lograr un ritmo que se sienta humano es lo difícil."
+  },
+  "autosort.netcore": {
+    "description": "Una librería de EF Core que ordena por el nombre de una propiedad en texto, y permite que una entidad declare su orden por defecto con un atributo (por ejemplo Nombre descendente), así solo llamas a OrderBy().",
+    "learned": "Un atributo pequeño en la entidad puede reemplazar el mismo código de ordenamiento repetido en cada consulta."
+  },
+  "dotnetexplorer": {
+    "description": "Encuentra el comando de dotnet que necesitas sin buscarlo en la web.",
+    "learned": "La mejor herramienta es la que te ahorra la búsqueda. La hice para dejar de abrir la documentación por el mismo comando."
+  },
+  "reactjs-training": {
+    "description": "Un repositorio de un curso de React.js.",
+    "learned": "Seguir un curso enseña la sintaxis. Construir algo propio es lo que hace que se quede."
+  }
 }

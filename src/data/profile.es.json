@@ -2,6 +2,7 @@
   "headline": "Developer Lead que construye ideas de software a la vista de todos.",
   "chips": [
     "Santo Domingo, RD",
+    "UTC-4 · remoto",
     "Developer Lead desde 2022",
     "~9 años de experiencia"
   ],
@@ -24,5 +25,32 @@
       "name": "Inglés",
       "level": "Dominio profesional"
     }
-  ]
+  ],
+  "highlights": [
+    {
+      "value": "3–4",
+      "label": "desarrolladores que lidero, con revisiones de código y estándares"
+    },
+    {
+      "value": "Agente de IA",
+      "label": "creado en Python para resolver, enrutar o escalar tickets de soporte al cliente"
+    },
+    {
+      "value": "Me Alcanza",
+      "label": "en vivo en mealcanza.do: una app gratuita que estima la inflación de República Dominicana a partir de tu propio gasto"
+    }
+  ],
+  "availability": "Abierto a contacto: escríbeme si tienes algo que implementar",
+  "cv": "/ming-tsai-cv-es.pdf",
+  "work": {
+    "take": [
+      "MVPs web: de la idea a una primera versión que funciona",
+      "APIs y backends en .NET o Node.js",
+      "Automatización con IA: agentes, revisión de código y tareas rutinarias"
+    ],
+    "steps": [
+      "Respondo tu mensaje y acordamos qué construir primero.",
+      "Empezamos con una llamada corta y un brief escrito."
+    ]
+  }
 }

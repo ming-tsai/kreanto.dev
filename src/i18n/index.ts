@@ -11,16 +11,18 @@ export function localeFromPath(path: string): Locale {
   return path === '/es' || path.startsWith('/es/') ? 'es' : 'en'
 }
 
-export type Page = 'home' | 'support'
+export type Page = 'home' | 'support' | 'case'
 
 /** The support page lives at /support/ (and /es/support/). */
 export function pageFromPath(path: string): Page {
+  if (/\/case\/me-alcanza\/?$/.test(path)) return 'case'
   return /\/support\/?$/.test(path) ? 'support' : 'home'
 }
 
 const PATHS: Record<Page, Record<Locale, string>> = {
   home: { en: '/', es: '/es/' },
   support: { en: '/support/', es: '/es/support/' },
+  case: { en: '/case/me-alcanza/', es: '/es/case/me-alcanza/' },
 }
 
 export function pathFor(locale: Locale, page: Page = 'home'): string {
@@ -45,7 +47,12 @@ export function rememberLocale(l: Locale) {
 
 /** Keeps the document in step with the language, since the HTML file was loaded in the other one. */
 export function applyLocale(l: Locale, page: Page = 'home') {
-  const m = page === 'support' ? strings[l].support.meta : strings[l].meta
+  const m =
+    page === 'support'
+      ? strings[l].support.meta
+      : page === 'case'
+        ? strings[l].caseStudy.meta
+        : strings[l].meta
   document.documentElement.lang = l
   document.title = m.title
   document

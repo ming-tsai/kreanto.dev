@@ -27,7 +27,13 @@ function validate(list: unknown): Project[] {
   return list as Project[]
 }
 
-type Translation = { description: string; next?: string; reason?: string }
+type Translation = {
+  description: string
+  next?: string
+  reason?: string
+  learned?: string
+  helpWith?: string
+}
 
 /** Overlays the Spanish text, and fails the build if a project has none. */
 function localize(list: Project[]): Project[] {
