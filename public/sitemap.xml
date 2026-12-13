@@ -20,4 +20,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/support/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/support/" />
   </url>
+  <url>
+    <loc>https://kreanto.dev/case/me-alcanza/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/case/me-alcanza/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/case/me-alcanza/" />
+  </url>
+  <url>
+    <loc>https://kreanto.dev/es/case/me-alcanza/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreanto.dev/case/me-alcanza/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://kreanto.dev/es/case/me-alcanza/" />
+  </url>
 </urlset>

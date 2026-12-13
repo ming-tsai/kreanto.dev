@@ -1,0 +1,38 @@
+{
+  "problem": "The official inflation figure is an average for the whole country. It rarely matches what one person feels, because everyone spends on different things.",
+  "solution": "Every week it collects prices from supermarkets and from the official tariffs for fuel, electricity and water, and builds a monthly index. You tell Me Alcanza what you spend on, and it weighs that index by your own spending. Then it compares the result with the Central Bank index. The amounts you enter never leave your device.",
+  "architecture": [
+    {
+      "title": "Sources",
+      "text": "Supermarket prices, official fuel, electricity and water tariffs, and the Central Bank index."
+    },
+    {
+      "title": "Python jobs",
+      "text": "Scheduled jobs collect prices and build the monthly index."
+    },
+    {
+      "title": "Cloudflare Worker + D1",
+      "text": "A TypeScript API (Hono) serves the figures and handles Google sign-in. The data lives in Cloudflare D1."
+    },
+    {
+      "title": "App",
+      "text": "Expo (React Native): the web app is served from Cloudflare, and the Android app is in construction."
+    }
+  ],
+  "decisions": [
+    {
+      "what": "The index is published in numbered versions.",
+      "why": "Each version has its own address, so the app can cache it for a long time and always shows figures that belong together. A new month is a new version."
+    },
+    {
+      "what": "One set of shared contracts for the jobs, the API and the app.",
+      "why": "The lists and shapes live in one place, and a test on each side fails if its code disagrees with them."
+    },
+    {
+      "what": "The app and the API share one host, with cookie sessions.",
+      "why": "No cross-origin calls to configure. The session token is stored hashed, users are keyed by Google's stable id, and the name in Google's token is never read."
+    }
+  ],
+  "result": "The web app is live at mealcanza.do. The Android app is in construction, and version 2 is next.",
+  "role": "Pilot. Claude was my copilot."
+}

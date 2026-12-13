@@ -1,0 +1,38 @@
+{
+  "problem": "La cifra oficial de inflación es un promedio de todo el país. Rara vez coincide con lo que siente una persona, porque cada quien gasta en cosas distintas.",
+  "solution": "Cada semana recoge precios de supermercados y las tarifas oficiales de combustible, electricidad y agua, y arma un índice mensual. Le cuentas a Me Alcanza en qué gastas y pondera ese índice con tu propio gasto. Luego compara el resultado con el índice del Banco Central. Los montos que escribes nunca salen de tu dispositivo.",
+  "architecture": [
+    {
+      "title": "Fuentes",
+      "text": "Precios de supermercados, tarifas oficiales de combustible, electricidad y agua, y el índice del Banco Central."
+    },
+    {
+      "title": "Jobs en Python",
+      "text": "Jobs programados recogen precios y arman el índice mensual."
+    },
+    {
+      "title": "Worker de Cloudflare + D1",
+      "text": "Una API en TypeScript (Hono) sirve las cifras y maneja el inicio de sesión de Google. Los datos viven en Cloudflare D1."
+    },
+    {
+      "title": "App",
+      "text": "Expo (React Native): la app web se sirve desde Cloudflare y la de Android está en construcción."
+    }
+  ],
+  "decisions": [
+    {
+      "what": "El índice se publica en versiones numeradas.",
+      "why": "Cada versión tiene su propia dirección, así que la app puede guardarla en caché por mucho tiempo y siempre muestra cifras que van juntas. Un mes nuevo es una versión nueva."
+    },
+    {
+      "what": "Un solo conjunto de contratos compartidos entre los jobs, la API y la app.",
+      "why": "Las listas y formatos viven en un solo lugar, y una prueba de cada lado falla si su código no coincide."
+    },
+    {
+      "what": "La app y la API comparten un mismo dominio, con sesiones por cookie.",
+      "why": "No hay llamadas entre orígenes que configurar. El token de sesión se guarda con hash, los usuarios se identifican por el id estable de Google y el nombre del token de Google nunca se lee."
+    }
+  ],
+  "result": "La app web está en vivo en mealcanza.do. La app de Android está en construcción y la versión 2 es lo siguiente.",
+  "role": "Piloto. Claude fue mi copiloto."
+}

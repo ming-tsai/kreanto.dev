@@ -2,7 +2,8 @@
   "name": "Ming Tsai",
   "headline": "Developer Lead building software ideas in the open.",
   "chips": [
-    "Santo Domingo, DR",
+    "Santo Domingo, DO",
+    "UTC-4 · remote",
     "Developer Lead since 2022",
     "~9 years of experience"
   ],
@@ -35,5 +36,39 @@
       "label": "LinkedIn",
       "href": "https://linkedin.com/in/ming-tsai"
     }
-  ]
+  ],
+  "stack": [
+    "C#",
+    ".NET",
+    "Node.js",
+    "Vue.js",
+    "CI/CD"
+  ],
+  "highlights": [
+    {
+      "value": "3–4",
+      "label": "developers I lead, with code reviews and coding standards"
+    },
+    {
+      "value": "AI agent",
+      "label": "built in Python to resolve, route or escalate customer support tickets"
+    },
+    {
+      "value": "Me Alcanza",
+      "label": "live at mealcanza.do: a free app that estimates Dominican Republic inflation from your own spending"
+    }
+  ],
+  "availability": "Open to contact: write me if you have something to build",
+  "cv": "/ming-tsai-cv-en.pdf",
+  "work": {
+    "take": [
+      "Web MVPs: from idea to a first working version",
+      "APIs and backends in .NET or Node.js",
+      "Automation with AI: agents, code review and routine tasks"
+    ],
+    "steps": [
+      "I reply to your message and we agree on what to build first.",
+      "We start with a short call and a written brief."
+    ]
+  }
 }

@@ -1,23 +1,12 @@
 [
   {
-    "id": "project-001",
-    "name": "Project 001",
-    "revealName": false,
-    "status": "building",
-    "year": null,
-    "description": "A psychology test that ends in a career suggestion.",
-    "next": "Write the first 10 test questions.",
-    "updated": "2026-11-22",
-    "nextBy": null
-  },
-  {
     "id": "me-alcanza",
     "name": "Me Alcanza",
     "revealName": true,
     "status": "live",
     "year": 2026,
     "description": "A free app that estimates Dominican Republic inflation from your own spending and compares it with the Central Bank index.",
-    "next": "Add the December 2026 index and review the new tariff regime.",
+    "next": "Release version 2.",
     "updated": "2026-12-05",
     "nextBy": null,
     "stack": [
@@ -28,12 +17,23 @@
     "url": "https://mealcanza.do"
   },
   {
+    "id": "project-001",
+    "name": "Project 001",
+    "revealName": false,
+    "status": "building",
+    "year": null,
+    "description": "A psychology test that ends in a career suggestion.",
+    "next": "The design is done. Now it is time to code it.",
+    "updated": "2026-11-22",
+    "nextBy": null
+  },
+  {
     "id": "cron-dynamically",
     "name": "cron-dynamically",
     "revealName": true,
     "status": "archived",
     "year": null,
-    "description": "A lab for managing cron jobs from a YAML file, using node-cron.",
+    "description": "A lab for configuring cron jobs through a YAML file, using node-cron.",
     "updated": "2023-07-11",
     "nextBy": null,
     "stack": [
@@ -41,22 +41,8 @@
       "node-cron",
       "YAML"
     ],
+    "learned": "Moving a schedule out of the code and into a YAML file makes changes easy. It also makes it easy to forget what is running.",
     "url": "https://github.com/ming-tsai/cron-dynamically"
-  },
-  {
-    "id": "public-apis-api",
-    "name": "public-apis-api",
-    "revealName": true,
-    "status": "archived",
-    "year": null,
-    "description": "A scraper and API built with TypeScript and Express for the public-apis list.",
-    "updated": "2024-02-26",
-    "nextBy": null,
-    "stack": [
-      "TypeScript",
-      "Express"
-    ],
-    "url": "https://github.com/ming-tsai/public-apis-api"
   },
   {
     "id": "pokegraph-api",
@@ -71,6 +57,7 @@
       "TypeScript",
       "GraphQL"
     ],
+    "learned": "With GraphQL the client asks for exactly the fields it needs. A Pokémon API was a fun way to see that.",
     "url": "https://github.com/ming-tsai/PokeGraph-API"
   },
   {
@@ -87,24 +74,8 @@
       ".NET Core",
       "Heroku"
     ],
+    "learned": "Writing an API is one thing. Putting it online so other people can use it is where the real lessons were.",
     "url": "https://github.com/ming-tsai/EmpiresPuzzlesAPI"
-  },
-  {
-    "id": "vue-signalr-efcore",
-    "name": "vue-signalr-efcore",
-    "revealName": true,
-    "status": "archived",
-    "year": null,
-    "description": "A lab combining SignalR, Vue and an EF Core API.",
-    "updated": "2021-05-24",
-    "nextBy": null,
-    "stack": [
-      "Vue",
-      "SignalR",
-      "EF Core",
-      "C#"
-    ],
-    "url": "https://github.com/ming-tsai/vue-signalr-efcore"
   },
   {
     "id": "vue-type-text",
@@ -112,13 +83,14 @@
     "revealName": true,
     "status": "archived",
     "year": null,
-    "description": "Typed components for Vue.",
+    "description": "A Vue library that animates text so it looks like it is being typed: T, Ty, Typ, Type.",
     "updated": "2021-06-08",
     "nextBy": null,
     "stack": [
       "Vue",
       "TypeScript"
     ],
+    "learned": "Faking typing is mostly timing: show one more letter, wait, repeat. Making the rhythm feel human is the hard part.",
     "url": "https://github.com/ming-tsai/vue-type-text"
   },
   {
@@ -127,13 +99,15 @@
     "revealName": true,
     "status": "archived",
     "year": null,
-    "description": "Use entity attributes for default sorting in .NET.",
+    "description": "An EF Core library that sorts by a property name given as text, and lets an entity declare its default sort with an attribute (for example Name descending), so you only call OrderBy().",
     "updated": "2021-06-11",
     "nextBy": null,
     "stack": [
       "C#",
-      ".NET"
+      ".NET",
+      "EF Core"
     ],
+    "learned": "One small attribute on the entity can replace the same sorting code repeated in every query.",
     "url": "https://github.com/ming-tsai/AutoSort.NetCore"
   },
   {
@@ -146,8 +120,10 @@
     "updated": "2021-09-19",
     "nextBy": null,
     "stack": [
-      "TypeScript"
+      "TypeScript",
+      "Vue"
     ],
+    "learned": "The best tool is the one that saves you the search. I built it to stop opening the docs for the same command.",
     "url": "https://github.com/ming-tsai/dotnetexplorer"
   },
   {
@@ -162,6 +138,7 @@
     "stack": [
       "React"
     ],
+    "learned": "Following a course teaches the syntax. Building something of your own is what makes it stay.",
     "url": "https://github.com/ming-tsai/reactjs-training"
   }
 ]

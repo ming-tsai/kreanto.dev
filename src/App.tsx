@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { profiles } from '@/lib/profile'
 import {
   applyLocale,
@@ -16,6 +16,12 @@ import { commandFor } from '@/lib/commands'
 import { isOverdue, projectsByLocale } from '@/lib/projects'
 import type { Project, Status } from '@/types'
 import { Badge } from '@/components/ui/badge'
+import { EMAIL, mailto } from '@/lib/site'
+import { ContactSection, ContactStrip, MailIcon } from '@/components/contact'
+import { SHOW_TODO, Todo } from '@/components/todo'
+import { CaseStudy } from '@/components/case-study'
+import { cases, hasCase } from '@/lib/case'
+import { Highlights, WorkWithMe, hasWork } from '@/components/work'
 
 const DOT: Record<Status, string> = {
   building: 'bg-primary animate-pulse',
@@ -55,7 +61,7 @@ function StatusBadge({
   )
 }
 
-function ProjectRow({ project }: { project: Project }) {
+function ProjectRow({ project, locale }: { project: Project; locale: Locale }) {
   const ui = useUi()
   const overdue = isOverdue(project)
   const archived = project.status === 'archived'
@@ -69,7 +75,8 @@ function ProjectRow({ project }: { project: Project }) {
         : null
   return (
     <article
-      className={`flex flex-col gap-2 border-t border-white/[0.07] p-4 first:border-t-0 xl:grid xl:grid-cols-[130px_minmax(0,1fr)_170px] xl:items-start xl:gap-5 xl:px-5 xl:py-[18px] ${
+      id={`row-${project.id}`}
+      className={`scroll-mt-16 flex flex-col gap-2 border-t border-white/[0.07] p-4 first:border-t-0 xl:grid xl:grid-cols-[130px_minmax(0,1fr)_150px] xl:items-start xl:gap-5 xl:px-5 xl:py-[18px] ${
         archived ? '' : 'bg-card'
       } ${overdue ? 'opacity-70' : ''}`}
     >
@@ -105,9 +112,37 @@ function ProjectRow({ project }: { project: Project }) {
         >
           {project.description}
         </p>
+        {!project.revealName ? (
+          <p className="text-[13px] leading-normal text-[#a3a8b0]">
+            {ui.hiddenNote}
+            {project.launch ? ` ${ui.launch} ${project.launch}` : null}
+          </p>
+        ) : null}
         {nextLine ? (
           <p className="font-mono text-xs leading-normal text-muted-foreground">
             {nextLine}
+          </p>
+        ) : null}
+        {project.id === 'me-alcanza' && hasCase(cases[locale]) ? (
+          <a
+            href={ui.casePath}
+            className="inline-flex min-h-11 items-center self-start font-mono text-[13px]"
+          >
+            {ui.caseLink}
+          </a>
+        ) : null}
+        {archived && (project.learned || SHOW_TODO) ? (
+          <p className="text-[13px] leading-normal text-[#a3a8b0]">
+            <span className="font-mono text-muted-foreground">{ui.learned}</span>{' '}
+            {project.learned ?? <Todo>what I learned / why it closed</Todo>}
+          </p>
+        ) : null}
+        {!archived && project.helpWith ? (
+          <p className="flex flex-wrap items-center gap-2 text-[13px] text-[#a3a8b0]">
+            <span className="rounded-full border border-primary/60 px-2.5 py-[3px] font-mono text-xs text-primary">
+              {ui.helpWith}
+            </span>
+            {project.helpWith}
           </p>
         ) : null}
       </div>
@@ -335,6 +370,9 @@ function Support() {
           <a href="https://mealcanza.do">Me Alcanza</a>
           {t.otherAfter}
         </p>
+        <p className="text-[15px] leading-relaxed text-[#a3a8b0]">
+          {t.collab} <a href={mailto()}>{EMAIL}</a>
+        </p>
       </section>
     </>
   )
@@ -394,6 +432,8 @@ function LanguageSwitch({
   )
 }
 
+type Section = 'readme' | 'work' | 'projects' | 'contact'
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() =>
     localeFromPath(window.location.pathname),
@@ -401,12 +441,15 @@ export default function App() {
   const [page, setPage] = useState<Page>(() =>
     pageFromPath(window.location.pathname),
   )
+  const tabsRef = useRef<HTMLDivElement>(null)
   const [filter, setFilter] = useState<Status | 'all'>('all')
-  const [tab, setTab] = useState<'readme' | 'projects'>('readme')
+  const [tab, setTab] = useState<Section>('readme')
   const onSupport = page === 'support'
+  const onCase = page === 'case'
   const ui = strings[locale]
   const profile = profiles[locale]
   const projects = projectsByLocale[locale]
+  const showWork = hasWork(profile)
   const active = projects.filter((p) => p.status !== 'archived')
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: projects.length }
@@ -430,21 +473,49 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  // The tab strip follows the section in view.
+  // A link such as /#projects loads the page first, so the section only exists after React
+  // renders. Scroll to it then, and again if the hash changes while on the home page.
   useEffect(() => {
     if (page !== 'home') return
-    const projectsEl = document.getElementById('projects')
-    if (!projectsEl) return
-    const onScroll = () =>
-      setTab(
-        projectsEl.getBoundingClientRect().top < window.innerHeight * 0.4
-          ? 'projects'
-          : 'readme',
-      )
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const go = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1))
+      if (id) document.getElementById(id)?.scrollIntoView()
+    }
+    go()
+    window.addEventListener('hashchange', go)
+    return () => window.removeEventListener('hashchange', go)
   }, [page])
+
+  // On a narrow screen the tab strip scrolls sideways, so keep the open tab in view.
+  useEffect(() => {
+    const strip = tabsRef.current
+    const el = strip?.querySelector<HTMLElement>('[data-active="true"]')
+    if (!strip || !el) return
+    strip.scrollTo({
+      left: el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2,
+      behavior: 'smooth',
+    })
+  }, [page, tab, locale])
+
+  // The tab strip and the explorer follow the section in view.
+  useEffect(() => {
+    if (page !== 'home') return
+    const ids: Section[] = ['readme', 'work', 'projects', 'contact']
+    const visible = new Set<string>()
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target.id)
+        else visible.delete(e.target.id)
+      }
+      const on = ids.filter((id) => visible.has(id))
+      if (on.length) setTab(on[on.length - 1])
+    })
+    for (const id of ids) {
+      const el = document.getElementById(id)
+      if (el) io.observe(el)
+    }
+    return () => io.disconnect()
+  }, [page, showWork])
 
   function changeLocale(l: Locale) {
     rememberLocale(l)
@@ -454,13 +525,24 @@ export default function App() {
   }
 
   const tabClass = (on: boolean) =>
-    `flex-none px-4 py-3.5 hover:no-underline sm:px-[18px] ${
+    `flex min-h-11 flex-none items-center px-4 hover:no-underline sm:px-[18px] ${
       on
         ? 'border-t-2 border-primary bg-[#0f1217] text-foreground'
         : 'border-t-2 border-transparent text-muted-foreground'
     }`
+  const tabProps = (on: boolean) => ({
+    className: tabClass(on),
+    'data-active': on ? 'true' : undefined,
+  })
   const chip =
     'rounded-lg border border-white/12 px-2.5 py-1.5 sm:px-3'
+
+  // Section links: on the support page they go back to the home page.
+  const home = (id: Section) => (onSupport ? `${pathFor(locale)}#${id}` : `#${id}`)
+  const navItem = (id: Section | null, indent: string) =>
+    `flex min-h-8 items-center gap-2 px-1 hover:text-foreground hover:no-underline ${indent} ${
+      id && !onSupport && tab === id ? 'text-primary' : 'text-muted-foreground'
+    }`
 
   return (
     <UiContext.Provider value={ui}>
@@ -476,202 +558,252 @@ export default function App() {
           <LanguageSwitch locale={locale} page={page} onChange={changeLocale} />
         </header>
 
-        <div className="overflow-hidden rounded-[14px] border border-white/10 bg-[#0f1217]">
-          <div className="flex items-stretch overflow-x-auto border-b border-white/[0.08] bg-card font-mono text-[13px]">
+        <div className="overflow-clip rounded-[14px] border border-white/10 bg-[#0f1217]">
+          <div ref={tabsRef} className="sticky top-0 z-20 flex items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-white/[0.08] bg-card font-mono text-[13px]">
             <WindowDots />
+            {onCase ? (
+              <>
+                <a href={pathFor(locale)} {...tabProps(false)}>
+                  README.md
+                </a>
+                <a href={`${pathFor(locale)}#projects`} {...tabProps(false)}>
+                  projects/
+                </a>
+                <span {...tabProps(true)}>{ui.caseStudy.tab}</span>
+              </>
+            ) : null}
+            {onCase ? null : (
+            <>
             <a
               href={onSupport ? pathFor(locale) : '#readme'}
-              className={tabClass(!onSupport && tab === 'readme')}
+              {...tabProps(!onSupport && tab === 'readme')}
             >
               README.md
             </a>
+            {showWork ? (
+              <a
+                href={onSupport ? `${pathFor(locale)}#work` : '#work'}
+                {...tabProps(!onSupport && tab === 'work')}
+              >
+                work-with-me.md
+              </a>
+            ) : null}
             <a
               href={onSupport ? `${pathFor(locale)}#projects` : '#projects'}
-              className={tabClass(!onSupport && tab === 'projects')}
+              {...tabProps(!onSupport && tab === 'projects')}
             >
               projects/
             </a>
             <a
               href={pathFor(locale, 'support')}
-              className={tabClass(onSupport)}
+              {...tabProps(onSupport)}
             >
               {ui.supportTab}
             </a>
+            </>
+            )}
           </div>
 
           <div className="flex items-stretch">
-            <aside className="hidden w-[230px] flex-none flex-col gap-1.5 border-r border-white/[0.08] px-4 py-5 font-mono text-[13px] text-muted-foreground lg:flex">
-              <div className="mb-2 text-[11px] tracking-[0.12em]">
-                {ui.explorer}
-              </div>
-              <div className="flex items-center gap-2 text-foreground">
-                ▾ <FolderIcon />
-                kreanto
-              </div>
-              <a
-                href={onSupport ? pathFor(locale) : '#readme'}
-                className={`flex items-center gap-2 pl-4 hover:no-underline ${onSupport ? 'text-muted-foreground' : 'text-primary'}`}
-              >
-                <FileIcon />
-                README.md
-              </a>
-              {onSupport ? (
-                <a
-                  href={`${pathFor(locale)}#projects`}
-                  className="flex items-center gap-2 pl-4 text-muted-foreground hover:no-underline"
-                >
-                  ▸ <FolderIcon />
-                  projects/ <span>({projects.length})</span>
+            {onCase ? null : (
+            <div className="hidden w-[230px] flex-none border-r border-white/[0.08] lg:block">
+              <aside className="sticky top-16 flex flex-col gap-0.5 px-3 py-5 font-mono text-[13px] text-muted-foreground">
+                <div className="mx-1 mb-2 text-[11px] tracking-[0.12em]">
+                  {ui.explorer}
+                </div>
+                <div className="flex min-h-8 items-center gap-2 px-1 text-foreground">
+                  ▾ <FolderIcon />
+                  kreanto
+                </div>
+                <a href={home('readme')} className={navItem('readme', 'pl-4')}>
+                  <FileIcon />
+                  README.md
                 </a>
-              ) : (
-                <>
-                  <div className="flex items-center gap-2 pl-4">
-                    ▾ <FolderIcon />
-                    projects/
-                  </div>
-                  {active.map((p) => (
-                    <div key={p.id} className="flex items-center gap-2 pl-8">
-                      <Dot className={DOT[p.status]} />
-                      {p.id}
-                    </div>
-                  ))}
-                  {counts.archived ? (
-                    <div className="pl-4">+ {counts.archived} archived</div>
-                  ) : null}
-                </>
-              )}
-              <a
-                href={pathFor(locale, 'support')}
-                className={`flex items-center gap-2 pl-4 hover:no-underline ${onSupport ? 'text-primary' : 'text-foreground'}`}
-              >
-                ▾ <FolderIcon />
-                {ui.supportTab}
-              </a>
-              <a
-                href={KOFI_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 pl-8"
-              >
-                <KofiIcon />
-                {ui.supportLink} ↗
-              </a>
-              <div className="mt-[18px] text-[11px] tracking-[0.12em]">
-                {ui.linksHeading}
-              </div>
-              {profile.links.map((l) => {
-                const LinkIcon = LINK_ICONS[l.label]
-                return (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 pl-4"
-                  >
-                    {LinkIcon ? <LinkIcon /> : null}
-                    {l.label} ↗
+                {showWork ? (
+                  <a href={home('work')} className={navItem('work', 'pl-4')}>
+                    <FileIcon />
+                    work-with-me.md
                   </a>
-                )
-              })}
-            </aside>
+                ) : null}
+                <a href={home('projects')} className={navItem('projects', 'pl-4')}>
+                  ▾ <FolderIcon />
+                  projects/
+                </a>
+                {active.map((p) => (
+                  <a
+                    key={p.id}
+                    href={onSupport ? `${pathFor(locale)}#row-${p.id}` : `#row-${p.id}`}
+                    onClick={() => setFilter('all')}
+                    className={navItem(null, 'pl-8')}
+                  >
+                    <Dot className={DOT[p.status]} />
+                    {p.id}
+                  </a>
+                ))}
+                {counts.archived ? (
+                  <a
+                    href={home('projects')}
+                    onClick={() => setFilter('archived')}
+                    className={navItem(null, 'pl-8')}
+                  >
+                    {ui.archivedMore(counts.archived)}
+                  </a>
+                ) : null}
+                <a
+                  href={pathFor(locale, 'support')}
+                  className={`${navItem(null, 'pl-4')} ${onSupport ? 'text-primary' : 'text-foreground'}`}
+                >
+                  ▾ <FolderIcon />
+                  {ui.supportTab}
+                </a>
+                <a
+                  href={KOFI_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={navItem(null, 'pl-8')}
+                >
+                  <KofiIcon />
+                  {ui.supportLink} ↗
+                </a>
+                <div className="mx-1 mt-[18px] mb-1.5 text-[11px] tracking-[0.12em]">
+                  {ui.linksHeading}
+                </div>
+                <a href={home('contact')} className={navItem('contact', 'pl-4')}>
+                  <MailIcon className="size-3.5" />
+                  {ui.contactFile}
+                </a>
+                {profile.links.map((l) => {
+                  const LinkIcon = LINK_ICONS[l.label]
+                  return (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={navItem(null, 'pl-4')}
+                    >
+                      {LinkIcon ? <LinkIcon /> : null}
+                      {l.label} ↗
+                    </a>
+                  )
+                })}
+              </aside>
+            </div>
+            )}
 
-            <main className="flex min-w-0 flex-1 flex-col gap-10 px-5 py-7 sm:px-8 md:gap-14 md:px-14 md:py-12">
+            <main className="flex min-w-0 flex-1 flex-col gap-12 px-5 py-7 sm:px-8 md:gap-16 md:px-14 md:py-12">
               {onSupport ? (
                 <Support />
+              ) : onCase ? (
+                <CaseStudy locale={locale} links={profile.links} />
               ) : (
                 <>
-              <section id="readme" className="flex flex-col gap-[18px] md:gap-5">
-                <p className="font-mono text-xs text-muted-foreground sm:text-[13px]">
-                  {ui.whoami}
-                </p>
-                <h1 className="text-[34px] leading-[1.12] font-semibold tracking-[-0.02em] md:text-[52px] md:leading-[1.08]">
-                  {ui.hi(profile.name)}
-                  <br />
-                  <span className="text-muted-foreground">
-                    {profile.headline}
-                  </span>
-                </h1>
-                <ul className="flex flex-wrap gap-2 font-mono text-xs sm:gap-2.5 sm:text-[13px]">
-                  {profile.chips.map((c) => (
-                    <li key={c} className={chip}>
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-2 text-base leading-[1.6] text-[#a3a8b0] md:columns-2 md:gap-x-8 md:leading-[1.65] [&>p]:mb-3.5 md:[&>p]:mb-4 [&>p]:break-inside-avoid">
-                  {profile.bio.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-                <ul className="flex gap-5 font-mono text-sm lg:hidden">
-                  {profile.links.map((l) => (
-                    <li key={l.href}>
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {l.label} ↗
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <p className="font-mono text-xs text-muted-foreground sm:text-[13px]">
-                  {profile.languages.map((l) => l.name).join(' · ')}
-                </p>
-              </section>
+                  <section id="readme" className="flex scroll-mt-16 flex-col gap-[18px] md:gap-[22px]">
+                    <p className="font-mono text-xs text-muted-foreground sm:text-[13px]">
+                      {ui.whoami}
+                    </p>
+                    <h1 className="text-[34px] leading-[1.12] font-semibold tracking-[-0.02em] md:text-[52px] md:leading-[1.08]">
+                      {ui.hi(profile.name)}
+                      <br />
+                      <span className="text-muted-foreground">{profile.headline}</span>
+                    </h1>
+                    <ul className="flex flex-wrap items-center gap-2 font-mono text-xs sm:gap-2.5 sm:text-[13px]">
+                      {profile.chips.map((c) => (
+                        <li key={c} className={chip}>
+                          {c}
+                        </li>
+                      ))}
+                      {profile.availability ? (
+                        <li className="rounded-full border border-emerald-400/50 px-3 py-[5px] text-emerald-300">
+                          ● {profile.availability}
+                        </li>
+                      ) : SHOW_TODO ? (
+                        <li>
+                          <Todo>availability status</Todo>
+                        </li>
+                      ) : null}
+                    </ul>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 font-mono text-[13px]">
+                      <span className="text-muted-foreground">{ui.stackLabel}</span>
+                      <span className="rounded-lg border border-primary/60 px-3 py-1.5 text-primary">
+                        {profile.stack.join(' · ')}
+                      </span>
+                      {profile.cv ? (
+                        <a
+                          href={profile.cv}
+                          download
+                          className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-primary/60 px-[18px] text-sm hover:bg-primary hover:text-primary-foreground hover:no-underline sm:ml-auto"
+                        >
+                          ⤓ {ui.cv}
+                        </a>
+                      ) : SHOW_TODO ? (
+                        <span className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-primary/60 px-[18px] text-sm sm:ml-auto">
+                          ⤓ {ui.cv} <Todo>file</Todo>
+                        </span>
+                      ) : null}
+                    </div>
+                    <ContactStrip links={profile.links} />
+                    <Highlights profile={profile} />
+                    <div className="mt-1.5 text-base leading-[1.6] text-[#a3a8b0] md:columns-2 md:gap-x-8 md:leading-[1.65] [&>p]:mb-4 [&>p]:break-inside-avoid">
+                      {profile.bio.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                      <p className="font-mono text-xs text-muted-foreground sm:text-[13px]">
+                        {profile.languages.map((l) => l.name).join(' · ')}
+                      </p>
+                    </div>
+                  </section>
 
-              <section
-                id="projects"
-                className="flex flex-col gap-4"
-                aria-labelledby="projects-heading"
-              >
-                <h2
-                  id="projects-heading"
-                  className="font-mono text-sm font-normal text-muted-foreground"
-                >
-                  <span className="sr-only">{ui.projects}</span>
-                  <span aria-hidden>$ {commandFor(filter)}</span>
-                </h2>
-                <p className="text-sm leading-normal text-muted-foreground">
-                  {ui.projectsIntro}
-                </p>
-                <div
-                  role="group"
-                  aria-label={ui.filter}
-                  className="flex flex-wrap gap-2"
-                >
-                  {filters.map((k) => (
-                    <button
-                      key={k}
-                      type="button"
-                      aria-pressed={k === filter}
-                      onClick={() => setFilter(k)}
-                      className={`min-h-9 cursor-pointer rounded-full border px-3.5 py-2 font-mono text-[13px] ${
-                        k === filter
-                          ? 'border-primary/50 bg-muted text-foreground'
-                          : 'border-white/12 bg-transparent text-[#a3a8b0] hover:text-foreground'
-                      }`}
+                  {showWork ? <WorkWithMe profile={profile} /> : null}
+
+                  <section
+                    id="projects"
+                    className="flex scroll-mt-16 flex-col gap-4 border-t border-white/[0.08] pt-12"
+                    aria-labelledby="projects-heading"
+                  >
+                    <h2
+                      id="projects-heading"
+                      className="font-mono text-sm font-normal text-muted-foreground"
                     >
-                      {k === 'all' ? ui.all : ui.status[k]}{' '}
-                      <span className="opacity-70">{counts[k]}</span>
-                    </button>
-                  ))}
-                </div>
-                <div className="overflow-hidden rounded-xl border border-white/10">
-                  {rows.map((p) => (
-                    <ProjectRow key={p.id} project={p} />
-                  ))}
-                </div>
-              </section>
+                      <span className="sr-only">{ui.projects}</span>
+                      <span aria-hidden>$ {commandFor(filter)}</span>
+                    </h2>
+                    <p className="text-sm leading-normal text-[#a3a8b0]">
+                      {ui.projectsIntro}
+                    </p>
+                    <div role="group" aria-label={ui.filter} className="flex flex-wrap gap-2">
+                      {filters.map((k) => (
+                        <button
+                          key={k}
+                          type="button"
+                          aria-pressed={k === filter}
+                          onClick={() => setFilter(k)}
+                          className={`min-h-11 cursor-pointer rounded-full border px-4 font-mono text-[13px] ${
+                            k === filter
+                              ? 'border-primary/50 bg-muted text-foreground'
+                              : 'border-white/12 bg-transparent text-[#a3a8b0] hover:text-foreground'
+                          }`}
+                        >
+                          {k === 'all' ? ui.all : ui.status[k]}{' '}
+                          <span className="opacity-75">{counts[k]}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="overflow-hidden rounded-xl border border-white/10">
+                      {rows.map((p) => (
+                        <ProjectRow key={p.id} project={p} locale={locale} />
+                      ))}
+                    </div>
+                  </section>
+
+                  <ContactSection links={profile.links} />
                 </>
               )}
             </main>
           </div>
 
-          <footer className="flex flex-wrap gap-x-4 gap-y-1 bg-primary px-4 py-2.5 font-mono text-xs text-primary-foreground sm:gap-x-6 sm:px-5 sm:py-2">
-            <span>⎇ main</span>
+          <footer className="flex flex-wrap items-center gap-x-4 gap-y-1 bg-primary px-4 font-mono text-xs text-primary-foreground sm:gap-x-6 sm:px-5">
+            <span className="py-2">⎇ main</span>
             {counts.live ? <span>✓ {ui.liveCount(counts.live)}</span> : null}
             {counts.building ? (
               <span>● {ui.buildingCount(counts.building)}</span>
@@ -681,30 +813,22 @@ export default function App() {
             ) : null}
             <a
               href={pathFor(locale, 'support')}
-              className="hidden text-primary-foreground underline-offset-2 hover:underline sm:ml-auto sm:inline"
+              className="inline-flex min-h-11 items-center text-primary-foreground underline sm:ml-auto"
             >
               ♥ {ui.supportNav}
             </a>
-            <a
-              href="https://mealcanza.do/privacidad"
-              className="text-primary-foreground underline-offset-2 hover:underline"
-            >
-              {ui.privacy}
-            </a>
-            <a
-              href="https://mealcanza.do/terminos"
-              className="text-primary-foreground underline-offset-2 hover:underline"
-            >
-              {ui.terms}
-            </a>
-            <span className="hidden sm:inline">
-              © {new Date().getFullYear()} Kreanto
-            </span>
+            <span className="hidden sm:inline">© {new Date().getFullYear()} Kreanto</span>
           </footer>
         </div>
-        <p className="text-center font-mono text-xs text-muted-foreground sm:hidden">
-          © {new Date().getFullYear()} Kreanto
-        </p>
+
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 font-mono text-xs text-muted-foreground">
+          <p>
+            {ui.madeBy} <a href={pathFor(locale)}>{ui.kreantoProject}</a>
+          </p>
+          <p className="flex flex-wrap gap-x-4">
+            <span className="inline-flex items-center">© {new Date().getFullYear()} Kreanto</span>
+          </p>
+        </div>
       </div>
     </UiContext.Provider>
   )
