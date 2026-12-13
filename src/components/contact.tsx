@@ -5,6 +5,8 @@ import type { Profile } from '@/types'
 
 /** Set these at build time once the Worker that checks Turnstile and forwards the mail exists. */
 const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined
+/** The form shows only when it can send; the texts that point to it check this. */
+export const HAS_FORM = Boolean(ENDPOINT)
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined
 
 export function MailIcon({ className }: { className?: string }) {
@@ -178,7 +180,7 @@ function ContactForm() {
 export function ContactSection({ links }: Pick<Profile, 'links'>) {
   const ui = useUi()
   // Hidden for now: it only shows once VITE_CONTACT_ENDPOINT points to a working endpoint.
-  const withForm = Boolean(ENDPOINT)
+  const withForm = HAS_FORM
   return (
     <section
       id="contact"
