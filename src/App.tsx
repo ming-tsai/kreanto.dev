@@ -168,22 +168,54 @@ function ProjectRow({ project, locale }: { project: Project; locale: Locale }) {
   )
 }
 
-function WindowDots() {
+/** The three window dots. Once the page header is out of view, the middle one becomes the logo. */
+function WindowDots({
+  homeHref,
+  onHome,
+}: {
+  homeHref?: string
+  onHome?: (e: React.MouseEvent<HTMLAnchorElement>) => void
+}) {
+  const dot = 'hidden size-4 flex-none rounded-full bg-[#2a2f38] sm:block'
   return (
-    <div className="hidden items-center gap-2 px-[18px] sm:flex" aria-hidden>
-      {[0, 1, 2].map((i) => (
-        <span key={i} className="size-[11px] rounded-full bg-[#2a2f38]" />
-      ))}
+    <div
+      className={`flex flex-none items-center gap-2.5 sm:w-[102px] sm:px-0 sm:pl-[18px] ${
+        homeHref ? 'px-3' : ''
+      }`}
+    >
+      <span aria-hidden className={dot} />
+      {homeHref ? (
+        <a
+          href={homeHref}
+          onClick={onHome}
+          aria-label="kreanto.dev"
+          className="-m-1.5 flex flex-none p-1.5 hover:no-underline"
+        >
+          <Logo round className="size-5 sm:size-4" />
+        </a>
+      ) : (
+        <span aria-hidden className={dot} />
+      )}
+      <span aria-hidden className={dot} />
     </div>
   )
 }
 
-function Logo({ className }: { className?: string }) {
+/** `round` makes it an amber circle with a dark symbol, which stays readable in the tab bar. */
+function Logo({ className, round = false }: { className?: string; round?: boolean }) {
+  const mark = round ? '#12151a' : '#f5a524'
   return (
     <svg className={className} viewBox="0 0 64 64" aria-hidden>
-      <rect width="64" height="64" rx="14" fill="#12151a" stroke="#2a2f38" strokeWidth="1.5" />
-      <path d="M19 20L32 32L19 44" fill="none" stroke="#f5a524" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M43 18V46" fill="none" stroke="#f5a524" strokeWidth="6" strokeLinecap="round" />
+      <rect
+        width="64"
+        height="64"
+        rx={round ? 32 : 14}
+        fill={round ? '#f5a524' : '#12151a'}
+        stroke={round ? 'none' : '#2a2f38'}
+        strokeWidth="1.5"
+      />
+      <path d="M19 20L32 32L19 44" fill="none" stroke={mark} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M43 18V46" fill="none" stroke={mark} strokeWidth="6" strokeLinecap="round" />
     </svg>
   )
 }
@@ -395,23 +427,30 @@ function LanguageSwitch({
   locale,
   page,
   onChange,
+  compact = false,
 }: {
   locale: Locale
   page: Page
   onChange: (l: Locale) => void
+  /** A smaller switch for the sticky tab bar. */
+  compact?: boolean
 }) {
   const ui = useUi()
   return (
     <nav
       aria-label={ui.language}
-      className="relative grid grid-cols-2 rounded-full border border-white/12 p-1 text-[13px]"
+      className={`relative grid grid-cols-2 rounded-full border border-white/12 ${
+        compact ? 'p-0.5 text-[11px] sm:text-xs' : 'p-1 text-[13px]'
+      }`}
     >
       {/* The highlight slides between the two options. */}
       <span
         aria-hidden
-        className={`absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-muted transition-transform duration-300 ease-out motion-reduce:transition-none ${
-          locale === 'en' ? 'translate-x-full' : ''
-        }`}
+        className={`absolute rounded-full bg-muted transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          compact
+            ? 'inset-y-0.5 left-0.5 w-[calc(50%-0.125rem)]'
+            : 'inset-y-1 left-1 w-[calc(50%-0.25rem)]'
+        } ${locale === 'en' ? 'translate-x-full' : ''}`}
       />
       {LANGUAGES.map((l) => (
         <a
@@ -427,7 +466,9 @@ function LanguageSwitch({
             e.preventDefault()
             if (l.code !== locale) onChange(l.code)
           }}
-          className={`relative px-3.5 py-1.5 text-center tracking-wider transition-colors duration-300 ${
+          className={`relative text-center tracking-wider transition-colors duration-300 ${
+            compact ? 'px-2 py-1 sm:px-2.5 sm:py-1.5' : 'px-3.5 py-1.5'
+          } ${
             l.code === locale
               ? 'text-foreground'
               : 'text-muted-foreground hover:text-foreground'
@@ -450,6 +491,9 @@ export default function App() {
     pageFromPath(window.location.pathname),
   )
   const tabsRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  // Once the page header scrolls out of view, the logo and the language switch move into the tab bar.
+  const [stuck, setStuck] = useState(false)
   const [fade, setFade] = useState(false)
   // The fade at the right edge of the tab strip shows while there are more tabs to scroll to.
   const updateFade = () => {
@@ -515,6 +559,14 @@ export default function App() {
 
   useEffect(updateFade, [page, locale])
 
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   // The tab strip and the explorer follow the section in view.
   useEffect(() => {
     if (page !== 'home') return
@@ -542,6 +594,15 @@ export default function App() {
     setLocale(l)
   }
 
+  // On the home page the logo scrolls back to the top; on the other pages it is a normal link.
+  const toTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (page !== 'home' || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })
+    window.history.replaceState(null, '', pathFor(locale))
+  }
+
   const tabClass = (on: boolean) =>
     `flex min-h-11 flex-none items-center px-3 hover:no-underline sm:px-[18px] ${
       on
@@ -565,7 +626,7 @@ export default function App() {
   return (
     <UiContext.Provider value={ui}>
       <div className="mx-auto flex max-w-[1120px] flex-col gap-5 px-4 py-5 sm:gap-7 sm:px-12 sm:py-10">
-        <header className="flex items-center justify-between gap-3">
+        <header ref={headerRef} className="flex items-center justify-between gap-3">
           <a
             href={pathFor(locale)}
             className="flex items-center gap-2.5 font-mono text-sm text-primary sm:gap-3 sm:text-[15px]"
@@ -573,13 +634,16 @@ export default function App() {
             <Logo className="size-8 sm:size-9" />
             kreanto.dev
           </a>
-          <LanguageSwitch locale={locale} page={page} onChange={changeLocale} />
+          <div inert={stuck}>
+            <LanguageSwitch locale={locale} page={page} onChange={changeLocale} />
+          </div>
         </header>
 
         <div className="overflow-clip rounded-[14px] border border-white/10 bg-[#0f1217]">
-          <div className="sticky top-0 z-20">
-          <div ref={tabsRef} onScroll={updateFade} className="flex items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-white/[0.08] bg-card font-mono text-[13px]">
-            <WindowDots />
+          <div className="sticky top-0 z-20 flex items-stretch border-b border-white/[0.08] bg-card font-mono text-[13px]">
+          <WindowDots homeHref={stuck ? pathFor(locale) : undefined} onHome={toTop} />
+          <div className="relative min-w-0 flex-1">
+          <div ref={tabsRef} onScroll={updateFade} className="flex items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {onSub ? (
               <>
                 <a href={pathFor(locale)} {...tabProps(false)}>
@@ -629,6 +693,12 @@ export default function App() {
               aria-hidden
               className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-card to-transparent sm:hidden"
             />
+          ) : null}
+          </div>
+          {stuck ? (
+            <div className="flex flex-none items-center px-2 sm:px-[18px]">
+              <LanguageSwitch locale={locale} page={page} onChange={changeLocale} compact />
+            </div>
           ) : null}
           </div>
 
